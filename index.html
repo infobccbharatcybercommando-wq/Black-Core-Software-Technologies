@@ -2,810 +2,1455 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050b16">
-<meta name="description" content="Black Core Software Technologies — Software, Cybersecurity, Innovation and Technology.">
-<title>BCST | Black Core Software Technologies</title>
-<link rel="icon" type="image/png" href="assets/images/bcst-logo.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050b16">
+  <meta name="description" content="Black Core Software Technologies — Software Development, Cybersecurity, AI and Innovation.">
+  <title>BCST | Black Core Software Technologies</title>
+  <link rel="icon" type="image/png" href="assets/images/bcst-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-<style>
-:root{
---bg:#050b16;--bg2:#081426;--panel:#0c1b30;
---cyan:#42e8ff;--blue:#278cff;--purple:#8875ff;
---text:#f3f8ff;--muted:#9eb0c8;--line:#203b59;
---green:#48e0ae;--gold:#f4c76b;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
-a{text-decoration:none;color:inherit}
-button{font:inherit;color:inherit;cursor:pointer}
-img,video{max-width:100%;display:block}
-.container{width:min(1200px,92%);margin:auto}
-.hidden{display:none!important}
-.muted{color:var(--muted)}
-.gradient{background:linear-gradient(90deg,var(--cyan),#8b9cff);-webkit-background-clip:text;background-clip:text;color:transparent}
-section{padding:85px 0}
-.section-head{max-width:720px;margin-bottom:35px}
-.eyebrow{color:var(--cyan);font-size:11px;font-weight:900;letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
-.section-head h2{font-size:clamp(30px,5vw,48px);line-height:1.12}
-.section-head p{color:var(--muted);margin-top:13px}
-.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;padding:12px 20px;min-height:46px;border:1px solid var(--line);border-radius:10px;background:#0b1c31;color:white;font-weight:800;transition:.25s}
-.btn:hover{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 8px 25px #42e8ff20}
-.btn.primary{background:linear-gradient(110deg,#1686e7,#37d5e5);border:0;color:#03101b}
-.btn.outline{border-color:var(--cyan);background:transparent}
-.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:23px}
-.panel{background:linear-gradient(145deg,#0e2037,#091526);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.card{padding:22px;transition:.3s}
-.card:hover{transform:translateY(-5px);border-color:#42e8ff80;box-shadow:0 15px 40px #0005}
-.card h3{font-size:20px;margin:12px 0 8px}
-.card p{font-size:14px;color:var(--muted)}
-.grid{display:grid;gap:18px}
-.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-.four{grid-template-columns:repeat(4,minmax(0,1fr))}
-.tag{display:inline-flex;padding:5px 10px;border:1px solid #42e8ff40;border-radius:30px;color:var(--cyan);font-size:10px;font-weight:900;letter-spacing:1px}
+  <style>
+    :root {
+      --bg: #050b16;
+      --bg2: #081426;
+      --card: #0b1a2d;
+      --cyan: #00e5ff;
+      --blue: #087cff;
+      --text: #edfaff;
+      --muted: #91a9bd;
+      --border: rgba(0,229,255,.18);
+      --glow: 0 0 25px rgba(0,229,255,.15);
+    }
 
-/* HEADER */
-header{position:sticky;top:0;z-index:100;background:#050b16ed;backdrop-filter:blur(18px);border-bottom:1px solid #203b5970}
-.navbar{min-height:78px;display:flex;justify-content:space-between;align-items:center;gap:20px}
-.brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
-.brand img{width:46px;height:46px;object-fit:contain}
-.brand strong{display:block;font-size:17px;letter-spacing:1.5px}
-.brand small{display:block;color:var(--cyan);font-size:9px;letter-spacing:1px}
-.nav-links{display:flex;align-items:center;gap:3px}
-.nav-links a{padding:9px 8px;border-radius:7px;color:#c5d2e2;font-size:11px;font-weight:800}
-.nav-links a:hover{color:var(--cyan);background:#10243c}
-.menu-btn{display:none;width:43px;height:43px;background:var(--panel);border:1px solid var(--line);border-radius:9px;font-size:22px}
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:90px; }
+    body {
+      background:var(--bg);
+      color:var(--text);
+      font-family:'Outfit',sans-serif;
+      overflow-x:hidden;
+    }
+    a { color:inherit; text-decoration:none; }
+    button { font:inherit; cursor:pointer; }
+    img { max-width:100%; display:block; }
+    section { padding:100px 8%; position:relative; }
+    .container { width:100%; max-width:1250px; margin:auto; }
 
-/* HERO */
-.hero{min-height:690px;padding:90px 0 70px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 80% 20%,#123e6850,transparent 45%),radial-gradient(ellipse at 10% 75%,#126a7950,transparent 40%)}
-.hero:before{content:"";position:absolute;inset:0;opacity:.15;pointer-events:none;background-image:linear-gradient(#42e8ff12 1px,transparent 1px),linear-gradient(90deg,#42e8ff12 1px,transparent 1px);background-size:50px 50px}
-.hero-inner{position:relative;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:45px}
-.hero-label{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid #42e8ff45;border-radius:40px;color:var(--cyan);background:#0b263b90;font-size:11px;font-weight:900;letter-spacing:1px;margin-bottom:22px}
-.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}
-.hero h1{font-size:clamp(42px,6vw,76px);line-height:1.02;letter-spacing:-3px}
-.hero-copy>p{color:var(--muted);font-size:17px;max-width:610px;margin-top:22px}
-.hero-stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
-.hero-stat{padding:13px 17px;border:1px solid var(--line);border-radius:12px;background:#0a192b;min-width:110px}
-.hero-stat strong{display:block;color:var(--cyan);font-size:24px}
-.hero-stat span{font-size:11px;color:var(--muted)}
-.hero-visual{position:relative;min-height:400px}
-.hero-slide{position:absolute;inset:0;width:100%;height:390px;object-fit:cover;border-radius:22px;border:1px solid #42e8ff65;box-shadow:0 25px 80px #0009;opacity:0;transform:scale(1.03);transition:opacity .8s,transform 1s}
-.hero-slide.active{opacity:1;transform:scale(1)}
-.hero-visual:after{content:"";position:absolute;inset:-15px;border:1px solid #42e8ff30;border-radius:28px;pointer-events:none}
-.hero-controls{position:absolute;bottom:18px;right:18px;z-index:5;display:flex;gap:8px}
-.hero-controls button{width:39px;height:39px;border-radius:10px;border:1px solid #42e8ff70;background:#061323dd;color:var(--cyan);font-size:18px}
+    .section-tag {
+      color:var(--cyan);
+      font-family:'Orbitron',sans-serif;
+      font-size:12px;
+      letter-spacing:3px;
+      text-transform:uppercase;
+      margin-bottom:15px;
+    }
+    .section-title {
+      font-family:'Orbitron',sans-serif;
+      font-size:clamp(27px,4vw,43px);
+      line-height:1.25;
+      margin-bottom:18px;
+    }
+    .section-title span, .gradient-text {
+      color:var(--cyan);
+      text-shadow:0 0 20px rgba(0,229,255,.3);
+    }
+    .section-description {
+      color:var(--muted);
+      line-height:1.8;
+      max-width:720px;
+      font-size:16px;
+    }
+    .section-heading { margin-bottom:48px; }
+    .center { text-align:center; }
+    .center .section-description { margin:auto; }
 
-/* MUSIC */
-.music-control{position:fixed;right:20px;bottom:80px;z-index:95;display:flex;align-items:center;gap:9px;padding:11px 15px;border-radius:40px;background:#0b233a;border:1px solid var(--cyan);color:var(--cyan);font-size:12px;font-weight:900;box-shadow:0 0 22px #42e8ff20}
-.music-control.playing{background:#123b3c;color:var(--green);border-color:var(--green)}
-.music-bars{display:flex;align-items:center;gap:3px;height:15px}
-.music-bars i{width:3px;height:5px;background:currentColor;border-radius:4px}
-.music-control.playing i{animation:equalize .6s infinite alternate}
-.music-control.playing i:nth-child(2){animation-delay:.2s}
-.music-control.playing i:nth-child(3){animation-delay:.4s}
-@keyframes equalize{to{height:14px}}
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:14px 23px;
+      border-radius:7px;
+      font-weight:700;
+      border:1px solid var(--cyan);
+      transition:.3s;
+      font-size:14px;
+    }
+    .btn-primary {
+      background:var(--cyan);
+      color:#00111b;
+      box-shadow:0 0 22px rgba(0,229,255,.18);
+    }
+    .btn-outline { color:var(--cyan); background:transparent; }
+    .btn:hover {
+      transform:translateY(-4px);
+      box-shadow:0 0 28px rgba(0,229,255,.3);
+    }
+    .btn-outline:hover { background:rgba(0,229,255,.1); }
 
-/* INTRO VIDEO */
-.video-section{padding-top:30px}
-.video-box{padding:13px}
-.video-frame{position:relative;background:#020711;border-radius:13px;overflow:hidden}
-.video-frame video{width:100%;max-height:600px;min-height:240px;object-fit:contain;background:#020711}
-.video-caption{padding:17px 8px 6px}
-.video-caption strong{color:var(--cyan);letter-spacing:1px}
+    /* LOADER */
+    #loader {
+      position:fixed;
+      inset:0;
+      z-index:99999;
+      background:#030812;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-direction:column;
+      transition:opacity .6s, visibility .6s;
+    }
+    #loader.hide { opacity:0; visibility:hidden; }
+    .loader-logo {
+      width:100px;
+      height:100px;
+      object-fit:contain;
+      animation:pulse 1.5s infinite;
+      margin-bottom:25px;
+    }
+    .loader-title {
+      font-family:'Orbitron',sans-serif;
+      letter-spacing:4px;
+      color:var(--cyan);
+      font-size:23px;
+    }
+    .loader-line {
+      width:180px;
+      height:3px;
+      background:#14283c;
+      margin-top:25px;
+      overflow:hidden;
+      border-radius:10px;
+    }
+    .loader-line::after {
+      content:"";
+      display:block;
+      width:45%;
+      height:100%;
+      background:var(--cyan);
+      animation:loading 1.2s infinite;
+    }
+    @keyframes loading {
+      from { transform:translateX(-100%); }
+      to { transform:translateX(230%); }
+    }
+    @keyframes pulse {
+      50% { transform:scale(1.08); filter:drop-shadow(0 0 20px var(--cyan)); }
+    }
 
-/* ABOUT */
-.about-layout{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
-.about-visual img{width:100%;height:390px;object-fit:cover;border-radius:18px;border:1px solid var(--line)}
-.about-copy h3{font-size:27px;margin:12px 0}
-.about-copy p{color:var(--muted);margin-bottom:14px}
-.value-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.value-pill{padding:9px 13px;background:#0c2037;border:1px solid var(--line);color:var(--cyan);border-radius:8px;font-size:12px;font-weight:800}
+    /* HEADER */
+    header {
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      z-index:1000;
+      background:rgba(5,11,22,.88);
+      backdrop-filter:blur(16px);
+      border-bottom:1px solid var(--border);
+    }
+    .navbar {
+      max-width:1400px;
+      margin:auto;
+      padding:13px 5%;
+      min-height:76px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:25px;
+    }
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      flex-shrink:0;
+    }
+    .brand img { width:48px; height:48px; object-fit:contain; }
+    .brand-name {
+      font-family:'Orbitron',sans-serif;
+      font-size:17px;
+      font-weight:800;
+      letter-spacing:1px;
+    }
+    .brand-name small {
+      display:block;
+      color:var(--cyan);
+      font-family:'Outfit',sans-serif;
+      font-size:9px;
+      letter-spacing:2px;
+      margin-top:4px;
+    }
+    .nav-links {
+      display:flex;
+      align-items:center;
+      gap:22px;
+    }
+    .nav-links a {
+      color:#c1d3e2;
+      font-size:13px;
+      transition:.3s;
+    }
+    .nav-links a:hover { color:var(--cyan); }
+    .nav-join {
+      color:#00111b!important;
+      background:var(--cyan);
+      padding:11px 17px;
+      border-radius:5px;
+      font-weight:800;
+    }
+    .menu-toggle {
+      display:none;
+      background:none;
+      border:1px solid var(--border);
+      color:var(--cyan);
+      border-radius:6px;
+      padding:9px 12px;
+      font-size:22px;
+    }
 
-/* WHAT WE DO - INTERACTIVE SHOWCASE */
-.showcase{background:linear-gradient(135deg,#170d42,#080b20 65%,#030711);overflow:hidden}
-.showcase-shell{border:1px solid #8170ff40;border-radius:28px;padding:30px;background:radial-gradient(circle at 15% 10%,#5b36a533,transparent 40%),#08091d}
-.showcase-top{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;border:1px solid #ffffff20;border-radius:50px;padding:9px 12px 9px 20px;margin-bottom:45px}
-.showcase-brand{font-weight:900;letter-spacing:1px}
-.showcase-brand span{color:#bba4ff}
-.showcase-top small{color:#c2b8e9;letter-spacing:2px;font-size:10px}
-.showcase-content{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;min-height:300px}
-.showcase-left{padding:20px}
-.showcase-kicker{font-size:11px;letter-spacing:4px;color:#b6a4f9;margin-bottom:25px}
-.showcase-left h2{font-size:clamp(36px,5vw,65px);line-height:1.08;letter-spacing:-2px}
-.showcase-left h2 em{color:#c5a6ff;font-weight:400}
-.showcase-count{color:#b7a5e9;margin-top:30px;font-size:13px;letter-spacing:3px}
-.showcase-count strong{color:#d8ff39}
-.showcase-right{border-left:1px solid #a99aff55;padding:15px 0 15px 45px;min-height:250px}
-.showcase-right .eyebrow{color:#b9a4ff}
-.showcase-right h3{font-size:27px;font-weight:500;margin:8px 0 20px}
-.showcase-points{display:grid;gap:16px}
-.showcase-point{display:flex;gap:15px;align-items:flex-start;color:#c9bfff}
-.showcase-point b{color:#d5ff35;font-size:19px;line-height:1}
-.showcase-point strong{display:block;color:#fff;font-size:14px}
-.showcase-point span{display:block;color:#aaa3d0;font-size:12px}
-.showcase-tabs{display:flex;justify-content:center;gap:12px;margin-top:35px}
-.showcase-tabs button{width:9px;height:9px;border:0;border-radius:20px;background:#625b7b;transition:.3s}
-.showcase-tabs button.active{width:30px;background:#d7ff39}
-.showcase-cta{color:#d7ff39;font-size:13px;font-weight:800;display:inline-block;margin-top:20px}
+    /* HERO */
+    .hero {
+      min-height:100vh;
+      padding:150px 8% 80px;
+      display:flex;
+      align-items:center;
+      background:
+        radial-gradient(ellipse at 80% 40%,rgba(0,124,255,.15),transparent 45%),
+        radial-gradient(ellipse at 10% 80%,rgba(0,229,255,.08),transparent 40%),
+        var(--bg);
+      overflow:hidden;
+    }
+    .hero-grid {
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:50px;
+      align-items:center;
+      max-width:1250px;
+      margin:auto;
+      width:100%;
+    }
+    .hero-label {
+      color:var(--cyan);
+      font-family:'Orbitron',sans-serif;
+      letter-spacing:3px;
+      font-size:12px;
+      margin-bottom:22px;
+    }
+    .hero h1 {
+      font-family:'Orbitron',sans-serif;
+      font-size:clamp(36px,5.3vw,68px);
+      line-height:1.18;
+      margin-bottom:25px;
+    }
+    .hero p {
+      color:var(--muted);
+      font-size:17px;
+      line-height:1.8;
+      max-width:620px;
+      margin-bottom:30px;
+    }
+    .hero-actions { display:flex; gap:14px; flex-wrap:wrap; }
+    .hero-visual {
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:430px;
+    }
+    .hero-visual img {
+      width:min(100%,480px);
+      max-height:440px;
+      object-fit:contain;
+      filter:drop-shadow(0 0 35px rgba(0,160,255,.2));
+      animation:float 5s ease-in-out infinite;
+    }
+    .hero-orbit {
+      position:absolute;
+      width:340px;
+      height:340px;
+      border:1px solid rgba(0,229,255,.25);
+      border-radius:50%;
+      box-shadow:0 0 60px rgba(0,229,255,.08),inset 0 0 60px rgba(0,229,255,.05);
+      animation:rotate 18s linear infinite;
+    }
+    .hero-orbit::before {
+      content:"";
+      position:absolute;
+      width:12px;
+      height:12px;
+      border-radius:50%;
+      background:var(--cyan);
+      box-shadow:0 0 20px var(--cyan);
+      top:30px;
+      left:50px;
+    }
+    @keyframes float { 50% { transform:translateY(-15px); } }
+    @keyframes rotate { to { transform:rotate(360deg); } }
 
-/* DIVISIONS */
-.division-card img{width:100%;height:210px;object-fit:contain;padding:15px;background:#071321}
-.division-card ul{padding-left:19px;margin-top:13px;color:var(--muted);font-size:13px}
-.division-card li{margin:5px 0}
+    .hero-stats {
+      display:flex;
+      gap:35px;
+      flex-wrap:wrap;
+      margin-top:45px;
+    }
+    .hero-stat strong {
+      display:block;
+      color:var(--cyan);
+      font-family:'Orbitron',sans-serif;
+      font-size:24px;
+    }
+    .hero-stat span { color:var(--muted); font-size:12px; }
 
-/* TEAM */
-.member-card{cursor:pointer}
-.member-card img{width:100%;height:245px;object-fit:cover;object-position:center top;border-radius:12px;border:1px solid var(--line)}
-.member-card .role{color:var(--cyan);font-size:12px;font-weight:800}
-.view-profile{display:inline-block;margin-top:14px;color:var(--cyan);font-size:13px;font-weight:900}
-.profile-modal{position:fixed;inset:0;z-index:200;background:#020711ed;display:none;align-items:center;justify-content:center;padding:20px}
-.profile-modal.show{display:flex}
-.profile-content{width:min(650px,100%);padding:25px;position:relative}
-.profile-content img{width:145px;height:145px;object-fit:cover;object-position:top;border-radius:15px;border:1px solid var(--cyan);margin-bottom:18px}
-.close-modal{position:absolute;top:15px;right:15px;width:38px;height:38px;background:#142943;border:1px solid var(--line);border-radius:8px;font-size:20px}
+    /* ABOUT */
+    .about-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:55px;
+      align-items:center;
+    }
+    .about-image {
+      min-height:350px;
+      border:1px solid var(--border);
+      border-radius:18px;
+      background:
+        linear-gradient(145deg,rgba(0,229,255,.08),rgba(0,124,255,.04)),
+        var(--bg2);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:35px;
+      position:relative;
+      overflow:hidden;
+    }
+    .about-image img {
+      width:100%;
+      max-height:330px;
+      object-fit:contain;
+    }
+    .about-points {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+      margin-top:28px;
+    }
+    .about-point {
+      padding:18px;
+      border:1px solid var(--border);
+      border-radius:10px;
+      background:rgba(8,20,38,.7);
+    }
+    .about-point strong { color:var(--cyan); display:block; margin-bottom:7px; }
+    .about-point span { color:var(--muted); font-size:13px; }
 
-/* PROJECTS / PRODUCTS */
-.project-card{display:flex;flex-direction:column;align-items:flex-start}
-.project-card .tag{margin-bottom:10px}
-.project-card p{margin-bottom:20px}
-.project-card .btn{margin-top:auto}
-.status{font-size:11px;font-weight:900;letter-spacing:1px;color:var(--gold)}
-.status.live{color:var(--green)}
-.product-card{min-height:220px}
-.product-card h3{font-size:24px}
-.product-line{width:45px;height:3px;background:linear-gradient(90deg,var(--cyan),var(--purple));border-radius:5px;margin:18px 0}
+    /* WHAT WE DO */
+    .showcase {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+    }
+    .showcase-card {
+      padding:28px;
+      min-height:190px;
+      background:linear-gradient(145deg,#0d2036,#081426);
+      border:1px solid var(--border);
+      border-radius:12px;
+      transition:.3s;
+    }
+    .showcase-card:hover {
+      transform:translateY(-7px);
+      border-color:var(--cyan);
+      box-shadow:var(--glow);
+    }
+    .showcase-icon { font-size:32px; margin-bottom:18px; }
+    .showcase-card h3 { font-size:19px; margin-bottom:10px; }
+    .showcase-card p { color:var(--muted); font-size:14px; line-height:1.7; }
 
-/* ROADMAP / ACADEMY */
-.roadmap{display:grid;gap:13px}
-.roadmap-item{display:grid;grid-template-columns:145px 1fr;gap:20px;padding:20px;background:#0b192b;border:1px solid var(--line);border-radius:13px}
-.roadmap-item strong{color:var(--cyan)}
-.roadmap-item p{color:var(--muted);font-size:13px}
-.academy-banner{padding:35px;border-radius:20px;border:1px solid #42e8ff55;background:radial-gradient(circle at 90% 10%,#166b9b50,transparent 40%),linear-gradient(120deg,#0d2440,#091525)}
-.academy-banner h3{font-size:30px}
-.academy-banner p{color:var(--muted);max-width:700px;margin-top:12px}
-.course-card{min-height:210px}
-.course-icon{font-size:28px;color:var(--cyan)}
-.coming{color:var(--gold);font-size:11px;font-weight:900;letter-spacing:1px;margin-top:15px}
+    /* DIVISIONS */
+    .division-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:25px;
+    }
+    .division-card {
+      border:1px solid var(--border);
+      border-radius:15px;
+      overflow:hidden;
+      background:var(--bg2);
+      transition:.3s;
+    }
+    .division-card:hover { transform:translateY(-6px); border-color:var(--cyan); }
+    .division-image {
+      height:230px;
+      padding:25px;
+      background:linear-gradient(135deg,#0d2943,#07101f);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+    }
+    .division-image img { height:100%; max-width:85%; object-fit:contain; }
+    .division-content { padding:28px; }
+    .division-content h3 {
+      font-family:'Orbitron',sans-serif;
+      color:var(--cyan);
+      font-size:22px;
+      margin-bottom:13px;
+    }
+    .division-content p { color:var(--muted); line-height:1.7; margin-bottom:18px; }
+    .tag-list { display:flex; flex-wrap:wrap; gap:9px; }
+    .tag {
+      color:#bcefff;
+      background:rgba(0,229,255,.08);
+      border:1px solid rgba(0,229,255,.2);
+      padding:7px 11px;
+      border-radius:30px;
+      font-size:12px;
+    }
 
-/* EVENTS */
-.event-card{padding:22px;position:relative}
-.event-card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--cyan),var(--purple))}
-.event-date{font-size:12px;color:var(--gold);font-weight:900;letter-spacing:1px}
-.event-card h3{font-size:19px;margin:9px 0}
-.event-card p{font-size:13px;color:var(--muted)}
-.event-label{display:inline-block;margin-top:14px;font-size:10px;color:var(--green);font-weight:900;letter-spacing:1px}
-.updates-banner{padding:25px;border:1px solid #42e8ff50;border-radius:16px;background:linear-gradient(120deg,#0c2944,#0b172a)}
-.update-item{padding:20px}
-.update-item h3{margin:10px 0}
-.update-item p{color:var(--muted);font-size:13px}
+    /* TEAM */
+    .team-grid {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+    }
+    .team-card {
+      background:var(--bg2);
+      border:1px solid var(--border);
+      border-radius:12px;
+      overflow:hidden;
+      transition:.3s;
+    }
+    .team-card:hover { transform:translateY(-7px); border-color:var(--cyan); box-shadow:var(--glow); }
+    .team-photo {
+      height:260px;
+      background:linear-gradient(145deg,#102943,#07111e);
+      overflow:hidden;
+    }
+    .team-photo img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:center top;
+      transition:.4s;
+    }
+    .team-card:hover .team-photo img { transform:scale(1.05); }
+    .team-info { padding:20px; }
+    .team-info h3 { font-size:18px; margin-bottom:8px; }
+    .team-info p { color:var(--cyan); font-size:12px; line-height:1.6; min-height:40px; }
+    .team-info .btn { margin-top:15px; padding:10px 13px; font-size:12px; width:100%; }
 
-/* FAQ */
-.faq-list{display:grid;gap:10px}
-.faq-item{border:1px solid var(--line);border-radius:12px;background:#0b192b;overflow:hidden}
-.faq-question{width:100%;border:0;background:transparent;color:white;padding:17px;text-align:left;display:flex;justify-content:space-between;gap:15px;font-weight:800}
-.faq-answer{display:none;padding:0 17px 17px;color:var(--muted);font-size:13px}
-.faq-item.open .faq-answer{display:block}
-.faq-item.open .faq-question{color:var(--cyan)}
+    /* VIDEO */
+    .video-box {
+      max-width:950px;
+      margin:auto;
+      padding:12px;
+      border:1px solid var(--border);
+      border-radius:15px;
+      background:var(--bg2);
+      box-shadow:var(--glow);
+    }
+    .video-box video { width:100%; display:block; border-radius:9px; background:#000; }
 
-/* CONTACT / FOOTER */
-.contact-box{padding:30px}
-.contact-box p{color:var(--muted);margin:10px 0 20px}
-.contact-links{display:flex;gap:10px;flex-wrap:wrap}
-footer{padding:35px 0;border-top:1px solid var(--line);background:#030811}
-.footer-main{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.footer-main p{font-size:12px;color:var(--muted)}
-.footer-links{display:flex;gap:15px;flex-wrap:wrap}
-.footer-links a{font-size:12px;color:var(--muted)}
-.footer-links a:hover{color:var(--cyan)}
-.back-top{position:fixed;right:20px;bottom:20px;width:45px;height:45px;border-radius:12px;border:1px solid var(--cyan);background:#0b233a;color:var(--cyan);font-size:20px;z-index:90}
-.reveal{opacity:0;transform:translateY(22px);transition:.7s}
-.reveal.visible{opacity:1;transform:translateY(0)}
+    /* PROJECTS & PRODUCTS */
+    .card-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+    }
+    .info-card {
+      padding:27px;
+      background:linear-gradient(145deg,#0c1d32,#07111f);
+      border:1px solid var(--border);
+      border-radius:12px;
+      display:flex;
+      flex-direction:column;
+      min-height:220px;
+      transition:.3s;
+    }
+    .info-card:hover { transform:translateY(-6px); border-color:var(--cyan); }
+    .info-card .card-icon { font-size:30px; margin-bottom:18px; }
+    .info-card h3 { font-size:19px; margin-bottom:10px; }
+    .info-card p { color:var(--muted); font-size:14px; line-height:1.7; flex:1; }
+    .info-card a { color:var(--cyan); font-size:13px; font-weight:700; margin-top:20px; }
+    .status {
+      display:inline-block;
+      width:max-content;
+      margin-top:16px;
+      color:var(--cyan);
+      background:rgba(0,229,255,.09);
+      border:1px solid var(--border);
+      padding:5px 10px;
+      border-radius:30px;
+      font-size:11px;
+    }
 
-@media(max-width:1050px){.nav-links a{font-size:10px;padding:8px 6px}.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:800px){
-.menu-btn{display:block}.navbar{position:relative}
-.nav-links{display:none;position:absolute;top:78px;left:0;right:0;padding:15px;background:#071323;border:1px solid var(--line);border-radius:0 0 14px 14px;flex-direction:column;align-items:stretch;max-height:75vh;overflow-y:auto}
-.nav-links.open{display:flex}.nav-links a{font-size:14px;padding:11px}
-.hero-inner,.about-layout,.showcase-content{grid-template-columns:1fr}
-.hero{padding-top:65px}.hero-visual{min-height:310px}.hero-slide{height:300px}
-.three{grid-template-columns:repeat(2,minmax(0,1fr))}
-.showcase-right{border-left:0;border-top:1px solid #a99aff55;padding:25px 10px 10px}
-}
-@media(max-width:560px){
-section{padding:65px 0}.two,.three,.four{grid-template-columns:1fr}
-.hero h1{letter-spacing:-1.5px}.hero-copy>p{font-size:15px}
-.hero-stat{flex:1;min-width:90px}.roadmap-item{grid-template-columns:1fr;gap:5px}
-.academy-banner{padding:23px}.academy-banner h3{font-size:25px}
-.contact-box{padding:20px}.music-control{right:12px;bottom:75px}
-.showcase-shell{padding:15px}.showcase-left{padding:10px}.showcase-top{border-radius:18px}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
-</style>
+    /* EVENTS */
+    .event-list { display:grid; gap:15px; max-width:900px; margin:auto; }
+    .event {
+      display:grid;
+      grid-template-columns:100px 1fr;
+      gap:22px;
+      padding:22px;
+      background:var(--bg2);
+      border:1px solid var(--border);
+      border-radius:10px;
+      align-items:center;
+    }
+    .event-date {
+      text-align:center;
+      padding:15px 8px;
+      border-radius:8px;
+      background:rgba(0,229,255,.08);
+      color:var(--cyan);
+      font-family:'Orbitron',sans-serif;
+      font-size:12px;
+    }
+    .event h3 { margin-bottom:6px; }
+    .event p { color:var(--muted); font-size:14px; line-height:1.6; }
+
+    /* ROADMAP */
+    .roadmap {
+      max-width:850px;
+      margin:auto;
+      border-left:2px solid var(--cyan);
+      padding-left:35px;
+    }
+    .roadmap-item { position:relative; padding-bottom:35px; }
+    .roadmap-item::before {
+      content:"";
+      position:absolute;
+      width:13px;
+      height:13px;
+      border-radius:50%;
+      background:var(--cyan);
+      left:-43px;
+      top:5px;
+      box-shadow:0 0 15px var(--cyan);
+    }
+    .roadmap-item h3 { color:var(--cyan); margin-bottom:8px; }
+    .roadmap-item p { color:var(--muted); line-height:1.7; }
+
+    /* ACADEMY */
+    .academy-box {
+      padding:55px;
+      border:1px solid var(--border);
+      border-radius:18px;
+      background:
+        radial-gradient(circle at 90% 10%,rgba(0,229,255,.13),transparent 35%),
+        var(--bg2);
+      text-align:center;
+    }
+    .academy-box p { color:var(--muted); line-height:1.8; max-width:700px; margin:0 auto 25px; }
+
+    /* JOIN & FRIEND */
+    .cta-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:22px;
+    }
+    .cta-card {
+      border:1px solid var(--border);
+      border-radius:15px;
+      padding:35px;
+      background:linear-gradient(145deg,#0e2440,#081426);
+    }
+    .cta-card h3 { font-family:'Orbitron',sans-serif; font-size:23px; margin-bottom:15px; }
+    .cta-card p { color:var(--muted); line-height:1.8; margin-bottom:22px; }
+
+    /* FAQ */
+    .faq-list { max-width:850px; margin:auto; display:grid; gap:12px; }
+    .faq-item {
+      background:var(--bg2);
+      border:1px solid var(--border);
+      border-radius:9px;
+      overflow:hidden;
+    }
+    .faq-question {
+      width:100%;
+      padding:20px;
+      background:transparent;
+      border:0;
+      color:var(--text);
+      text-align:left;
+      display:flex;
+      justify-content:space-between;
+      gap:15px;
+      font-weight:700;
+    }
+    .faq-question span:last-child { color:var(--cyan); font-size:20px; }
+    .faq-answer {
+      display:none;
+      color:var(--muted);
+      padding:0 20px 20px;
+      line-height:1.8;
+      font-size:14px;
+    }
+    .faq-item.active .faq-answer { display:block; }
+
+    /* CONTACT */
+    .contact-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:40px;
+    }
+    .contact-details { display:grid; gap:16px; }
+    .contact-item {
+      padding:18px;
+      border:1px solid var(--border);
+      border-radius:9px;
+      background:var(--bg2);
+    }
+    .contact-item strong { display:block; color:var(--cyan); margin-bottom:7px; }
+    .contact-item span, .contact-item a { color:var(--muted); font-size:14px; overflow-wrap:anywhere; }
+    .contact-panel {
+      padding:30px;
+      background:var(--bg2);
+      border:1px solid var(--border);
+      border-radius:12px;
+    }
+    .contact-panel h3 { margin-bottom:15px; font-size:22px; }
+    .contact-panel p { color:var(--muted); line-height:1.8; margin-bottom:22px; }
+
+    /* FOOTER */
+    footer {
+      padding:55px 8% 25px;
+      background:#030812;
+      border-top:1px solid var(--border);
+    }
+    .footer-grid {
+      display:grid;
+      grid-template-columns:1.5fr 1fr 1fr;
+      gap:40px;
+      max-width:1250px;
+      margin:auto;
+      padding-bottom:35px;
+    }
+    .footer-brand p { color:var(--muted); line-height:1.8; margin-top:15px; max-width:370px; font-size:14px; }
+    .footer-column h3 { color:var(--cyan); margin-bottom:17px; font-size:16px; }
+    .footer-column a { display:block; color:var(--muted); margin:11px 0; font-size:14px; }
+    .footer-column a:hover { color:var(--cyan); }
+    .footer-bottom {
+      max-width:1250px;
+      margin:auto;
+      border-top:1px solid var(--border);
+      padding-top:20px;
+      display:flex;
+      justify-content:space-between;
+      gap:15px;
+      flex-wrap:wrap;
+      color:#7890a5;
+      font-size:12px;
+    }
+
+    /* FLOATING BUTTONS */
+    #topBtn {
+      position:fixed;
+      bottom:25px;
+      right:25px;
+      width:45px;
+      height:45px;
+      border-radius:50%;
+      border:1px solid var(--cyan);
+      background:#07182b;
+      color:var(--cyan);
+      font-size:20px;
+      display:none;
+      z-index:900;
+    }
+
+    /* REVEAL */
+    .reveal {
+      opacity:0;
+      transform:translateY(25px);
+      transition:opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    /* RESPONSIVE */
+    @media(max-width:1050px) {
+      .nav-links { gap:13px; }
+      .nav-links a { font-size:12px; }
+      .team-grid { grid-template-columns:repeat(2,1fr); }
+      .hero-grid { gap:20px; }
+    }
+    @media(max-width:800px) {
+      section { padding:75px 6%; }
+      .menu-toggle { display:block; }
+      .nav-links {
+        position:absolute;
+        top:76px;
+        left:0;
+        width:100%;
+        padding:20px 6% 28px;
+        background:#06101f;
+        border-bottom:1px solid var(--border);
+        display:none;
+        flex-direction:column;
+        align-items:stretch;
+        gap:0;
+      }
+      .nav-links.active { display:flex; }
+      .nav-links a { padding:13px 0; font-size:15px; border-bottom:1px solid rgba(255,255,255,.05); }
+      .nav-links .nav-join { text-align:center; margin-top:12px; }
+      .hero { padding-top:135px; }
+      .hero-grid, .about-grid, .contact-grid { grid-template-columns:1fr; }
+      .hero-visual { min-height:330px; }
+      .hero-visual img { max-height:330px; }
+      .hero-orbit { width:260px; height:260px; }
+      .showcase, .card-grid { grid-template-columns:repeat(2,1fr); }
+      .division-grid, .cta-grid { grid-template-columns:1fr; }
+      .footer-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media(max-width:520px) {
+      .brand-name { font-size:13px; }
+      .brand-name small { font-size:8px; }
+      .brand img { width:40px; height:40px; }
+      .hero h1 { font-size:36px; }
+      .hero p { font-size:15px; }
+      .hero-stats { gap:22px; }
+      .hero-stat strong { font-size:20px; }
+      .showcase, .card-grid, .team-grid, .about-points { grid-template-columns:1fr; }
+      .team-photo { height:320px; }
+      .event { grid-template-columns:75px 1fr; gap:12px; padding:14px; }
+      .event-date { font-size:10px; }
+      .academy-box { padding:30px 20px; }
+      .footer-grid { grid-template-columns:1fr; gap:25px; }
+      .footer-bottom { flex-direction:column; }
+      .hero-actions .btn { width:100%; }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      *, *::before, *::after {
+        animation-duration:.01ms!important;
+        animation-iteration-count:1!important;
+        scroll-behavior:auto!important;
+        transition-duration:.01ms!important;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-<audio id="bgMusic" loop preload="none">
-<source src="assets/audio/bcc-background-audio.mpga" type="audio/mp4">
-</audio>
+  <!-- LOADING SCREEN -->
+  <div id="loader">
+    <img src="assets/images/bcst-logo.png" class="loader-logo" alt="BCST Logo">
+    <div class="loader-title">BCST</div>
+    <div class="loader-line"></div>
+  </div>
 
-<button class="music-control" id="musicBtn" type="button" aria-label="Play background music">
-<span class="music-bars"><i></i><i></i><i></i></span>
-<span id="musicText">Music On</span>
-</button>
+  <!-- HEADER -->
+  <header>
+    <nav class="navbar">
+      <a href="#home" class="brand">
+        <img src="assets/images/bcst-logo.png" alt="BCST Logo">
+        <div class="brand-name">
+          BCST
+          <small>BLACK CORE SOFTWARE TECHNOLOGIES</small>
+        </div>
+      </a>
 
-<header>
-<div class="container navbar">
-<a href="#home" class="brand">
-<img src="assets/images/bcst-logo.png" alt="BCST Logo">
-<span><strong>BCST</strong><small>BLACK CORE SOFTWARE TECHNOLOGIES</small></span>
-</a>
-<nav class="nav-links" id="navLinks">
-<a href="#home">Home</a><a href="#about">About</a><a href="#what-we-do">What We Do</a>
-<a href="#divisions">Divisions</a><a href="#team">Team</a><a href="#projects">Projects</a>
-<a href="#products">Products</a><a href="#events">Events</a><a href="#academy">Academy</a>
-<a href="join.html">Join BCST</a><a href="friend.html">Friends</a><a href="#contact">Contact</a>
-</nav>
-<button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
-</div>
-</header>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
 
-<main>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">What We Do</a>
+        <a href="#divisions">Divisions</a>
+        <a href="#team">Team</a>
+        <a href="#projects">Projects</a>
+        <a href="#events">Events</a>
+        <a href="#contact">Contact</a>
+        <a href="join.html" class="nav-join">Join BCST</a>
+      </div>
+    </nav>
+  </header>
 
-<section class="hero" id="home">
-<div class="container hero-inner">
-<div class="hero-copy">
-<div class="hero-label"><span class="live-dot"></span> SOFTWARE • SECURITY • INNOVATION</div>
-<div class="eyebrow">Welcome to BCST</div>
-<h1>Building The <span class="gradient">Next Generation</span> Of Technology.</h1>
-<p>Black Core Software Technologies is focused on software development, cybersecurity, digital products and innovation. We learn, develop and create technology with purpose.</p>
-<div class="btn-row">
-<a class="btn primary" href="#about">Explore BCST ↗</a>
-<a class="btn outline" href="#projects">Our Projects</a>
-</div>
-<div class="hero-stats">
-<div class="hero-stat"><strong>04</strong><span>Team Members</span></div>
-<div class="hero-stat"><strong>02</strong><span>Divisions</span></div>
-<div class="hero-stat"><strong>02+</strong><span>Product Concepts</span></div>
-</div>
-</div>
-<div class="hero-visual">
-<img class="hero-slide active" src="assets/images/hero1.png" alt="BCST innovation">
-<img class="hero-slide" src="assets/images/hero2.png" alt="BCST software development">
-<div class="hero-controls">
-<button id="heroPrev" aria-label="Previous image">‹</button>
-<button id="heroNext" aria-label="Next image">›</button>
-</div>
-</div>
-</div>
-</section>
+  <main>
 
-<section class="video-section" id="intro">
-<div class="container">
-<div class="section-head reveal">
-<div class="eyebrow">Discover Our Vision</div>
-<h2>Inside <span class="gradient">BCST</span></h2>
-<p>Discover our organisation, our people, our projects and the technology we aim to build.</p>
-</div>
-<div class="panel video-box reveal">
-<div class="video-frame">
-<video controls playsinline preload="metadata" poster="assets/images/bcst-logo.png">
-<source src="assets/videos/bcc-intro.mp4" type="video/mp4">
-Your browser does not support video.
-</video>
-</div>
-<div class="video-caption">
-<strong>BCST — OFFICIAL INTRODUCTION</strong>
-<p class="muted">Learn • Develop • Innovate</p>
-</div>
-</div>
-</div>
-</section>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-grid">
+        <div class="hero-content reveal">
+          <div class="hero-label">INNOVATION • SECURITY • EXCELLENCE</div>
+          <h1>Building The <span class="gradient-text">Digital</span> Future.</h1>
+          <p>
+            Welcome to Black Core Software Technologies — a technology
+            organisation focused on software development, cybersecurity,
+            artificial intelligence, design and innovation.
+          </p>
+          <div class="hero-actions">
+            <a href="#about" class="btn btn-primary">Explore BCST ↗</a>
+            <a href="join.html" class="btn btn-outline">Join Our Team</a>
+          </div>
 
-<section id="about">
-<div class="container">
-<div class="about-layout">
-<div class="about-visual reveal"><img src="assets/images/bcst-logo.png" alt="BCST technology"></div>
-<div class="about-copy reveal">
-<div class="eyebrow">Who We Are</div>
-<h2 style="font-size:clamp(30px,5vw,45px)">Technology With <span class="gradient">Purpose.</span></h2>
-<h3>Black Core Software Technologies</h3>
-<p>BCST is an independent software development organisation focused on software, cybersecurity, digital solutions and technology innovation.</p>
-<p>Our goal is to turn knowledge and ideas into useful technology through learning, development, teamwork and responsible innovation.</p>
-<div class="value-row"><span class="value-pill">Innovation</span><span class="value-pill">Security</span><span class="value-pill">Excellence</span></div>
-<div class="btn-row"><a class="btn primary" href="#divisions">Explore Divisions →</a></div>
-</div>
-</div>
-</div>
-</section>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <strong>02</strong>
+              <span>Core Divisions</span>
+            </div>
+            <div class="hero-stat">
+              <strong>04</strong>
+              <span>Team Members</span>
+            </div>
+            <div class="hero-stat">
+              <strong>∞</strong>
+              <span>Ideas & Innovation</span>
+            </div>
+          </div>
+        </div>
 
-<!-- INTERACTIVE SHOWCASE INSPIRED BY THE REFERENCE -->
-<section class="showcase" id="what-we-do">
-<div class="container">
-<div class="section-head reveal">
-<div class="eyebrow">One Organisation • Multiple Capabilities</div>
-<h2>What We <span class="gradient">Do</span></h2>
-<p>Explore the key areas where BCST focuses its learning, development and innovation.</p>
-</div>
-<div class="showcase-shell reveal">
-<div class="showcase-top">
-<div class="showcase-brand">◈ <span>BCST</span></div>
-<small>LEARN • DEVELOP • INNOVATE</small>
-<a class="btn primary" href="#contact">CONNECT WITH US ↗</a>
-</div>
-<div class="showcase-content">
-<div class="showcase-left">
-<div class="showcase-kicker">BLACK CORE SOFTWARE TECHNOLOGIES</div>
-<h2 id="showcaseTitle">We build technology that <em>creates possibilities.</em></h2>
-<div class="showcase-count"><strong id="showcaseNumber">01</strong> / 04</div>
-</div>
-<div class="showcase-right">
-<div class="eyebrow" id="showcaseCategory">Software Development</div>
-<h3 id="showcaseHeading">Turning ideas into digital experiences.</h3>
-<div class="showcase-points" id="showcasePoints">
-<div class="showcase-point"><b>—</b><div><strong>Websites & Applications</strong><span>Building responsive digital products</span></div></div>
-<div class="showcase-point"><b>—</b><div><strong>Programming</strong><span>Learning and creating software solutions</span></div></div>
-<div class="showcase-point"><b>—</b><div><strong>Product Development</strong><span>Exploring useful technology concepts</span></div></div>
-</div>
-<a class="showcase-cta" id="showcaseLink" href="#projects">Explore projects →</a>
-</div>
-</div>
-<div class="showcase-tabs" id="showcaseTabs">
-<button class="active" aria-label="Show software development"></button>
-<button aria-label="Show cybersecurity"></button>
-<button aria-label="Show creative design"></button>
-<button aria-label="Show innovation"></button>
-</div>
-</div>
-</div>
-</section>
+        <div class="hero-visual reveal">
+          <div class="hero-orbit"></div>
+          <img src="assets/images/hero1.png" src="assets/images/hero2.png" alt="BCST Technology Illustration"
+               onerror="this.style.display='none'">
+        </div>
+      </div>
+    </section>
 
-<section id="divisions" style="background:#081321">
-<div class="container">
-<div class="section-head reveal">
-<div class="eyebrow">Our Organisation</div><h2>Our <span class="gradient">Divisions</span></h2>
-<p>Two focused divisions working towards software development and responsible cybersecurity.</p>
-</div>
-<div class="grid two">
-<article class="panel card division-card reveal">
-<img src="assets/images/core-tech.png" alt="CoreTech Division">
-<span class="tag">Division 01</span><h3>CoreTech</h3>
-<p>Software development, digital creativity and technology production.</p>
-<ul><li>Website and application development</li><li>Programming and software engineering</li><li>UI/UX and graphic design</li><li>Video and digital content production</li><li>Product research and development</li></ul>
-</article>
-<article class="panel card division-card reveal">
-<img src="assets/images/cyber-sheild.png" alt="CyberShield Division">
-<span class="tag">Division 02</span><h3>CyberShield</h3>
-<p>Responsible cybersecurity, defensive security and digital protection.</p>
-<ul><li>Cybersecurity awareness</li><li>Defensive security learning</li><li>Software security concepts</li><li>Authorized security research</li><li>Digital safety and protection</li></ul>
-</article>
-</div>
-</div>
-</section>
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-image reveal">
+          <img src="assets/images/bcst-logo.png" alt="About BCST"
+               onerror="this.src='assets/images/bcst-logo.png'">
+        </div>
 
-<section id="team">
-<div class="container">
-<div class="section-head reveal">
-<div class="eyebrow">The People Behind BCST</div><h2>Meet Our <span class="gradient">Team</span></h2>
-<p>Meet the people working together to develop BCST and its technology projects.</p>
-</div>
-<div class="grid four">
-<article class="panel card member-card reveal" data-name="Mohammad Shavez Wali Khan" data-role="Co-Founder, Director & Lead Developer" data-image="assets/images/SHAVEZ.jpg" data-description="Co-Founder, Director and Lead Developer of BCST. Focused on organisation direction, software development, technology planning and product development." data-link="https://mohammmad-shavez-wali-khan-portfoli.vercel.app">
-<img src="assets/images/SHAVEZ.jpg" alt="Mohammad Shavez Wali Khan"><span class="tag">Leadership</span><h3>Mohammad Shavez Wali Khan</h3><p class="role">Co-Founder, Director & Lead Developer</p><span class="view-profile">View Profile →</span>
-</article>
-<article class="panel card member-card reveal" data-name="Om Bhandari" data-role="CEO, Co-Founder & Senior Developer" data-image="assets/images/OM.jpeg" data-description="CEO, Co-Founder and Senior Developer of BCST. Contributes to software development, organisation management and technical work." data-link="https://om-bhandari-portfolio.vercel.app">
-<img src="assets/images/OM.jpeg" alt="Om Bhandari"><span class="tag">Leadership</span><h3>Om Bhandari</h3><p class="role">CEO, Co-Founder & Senior Developer</p><span class="view-profile">View Profile →</span>
-</article>
-<article class="panel card member-card reveal" data-name="Mohammad Uvais Wali Khan" data-role="Co-Founder, Coach & Technical Mentor" data-image="assets/images/UVAIS BHAI.jpeg" data-description="Co-Founder, Coach and Technical Mentor. Supports technical learning, guidance and team development." data-link="">
-<img src="assets/images/UVAIS BHAI.jpeg" alt="Mohammad Uvais Wali Khan"><span class="tag">Mentorship</span><h3>Mohammad Uvais Wali Khan</h3><p class="role">Co-Founder, Coach & Technical Mentor</p><span class="view-profile">View Profile →</span>
-</article>
-<article class="panel card member-card reveal" data-name="Dhruv Negi" data-role="Chief Video & Graphic Designer" data-image="assets/images/dhruv.jpg" data-description="Chief Video and Graphic Designer at BCST. Focused on official videos, graphics, posters, banners and visual branding." data-link="">
-<img src="assets/images/dhruv.jpg" alt="Dhruv Negi"><span class="tag">Creative Team</span><h3>Dhruv Negi</h3><p class="role">Chief Video & Graphic Designer</p><span class="view-profile">View Profile →</span>
-</article>
-</div>
-</div>
-</section>
+        <div class="reveal">
+          <div class="section-tag">WHO WE ARE</div>
+          <h2 class="section-title">About <span>BCST</span></h2>
+          <p class="section-description">
+            Black Core Software Technologies (BCST) is a technology-focused
+            organisation working towards creating innovative digital
+            solutions. Our interests include software engineering,
+            cybersecurity, artificial intelligence, web technologies
+            and creative design.
+          </p>
+          <p class="section-description" style="margin-top:15px">
+            We believe in learning, developing and innovating. Our aim is
+            to explore technology, build useful projects and contribute
+            to India's growing digital ecosystem.
+          </p>
 
-<div class="profile-modal" id="profileModal">
-<div class="panel profile-content">
-<button class="close-modal" id="closeProfile" aria-label="Close">×</button>
-<img id="profileImage" src="" alt="Team member">
-<div class="eyebrow">BCST Team Profile</div>
-<h2 id="profileName"></h2>
-<p class="gradient" id="profileRole"></p>
-<p class="muted" id="profileDescription" style="margin-top:14px"></p>
-<div class="btn-row">
-<a class="btn primary hidden" id="profileLink" href="#" target="_blank" rel="noopener noreferrer">View Portfolio ↗</a>
-<button class="btn outline" id="profileCloseBottom">Close Profile</button>
-</div>
-</div>
-</div>
+          <div class="about-points">
+            <div class="about-point">
+              <strong>Our Vision</strong>
+              <span>To contribute to global software and technology innovation.</span>
+            </div>
+            <div class="about-point">
+              <strong>Our Mission</strong>
+              <span>To develop secure, useful and innovative digital solutions.</span>
+            </div>
+            <div class="about-point">
+              <strong>Our Values</strong>
+              <span>Innovation, Security, Excellence and Teamwork.</span>
+            </div>
+            <div class="about-point">
+              <strong>Our Motto</strong>
+              <span>Learn • Develop • Innovate</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section id="projects" style="background:#081321">
-<div class="container">
-<div class="section-head reveal"><div class="eyebrow">What We Build</div><h2>Our <span class="gradient">Projects</span></h2><p>Explore completed projects and development work by BCST.</p></div>
-<div class="grid three">
-<article class="panel card project-card reveal"><span class="status live">● COMPLETED • LIVE</span><h3>Tic Tac Toe</h3><p>An interactive Tic Tac Toe game developed by BCST.</p><a class="btn primary" href="https://tic-tac-toe-bcst.vercel.app/" target="_blank" rel="noopener noreferrer">Play Game ↗</a></article>
-<article class="panel card project-card reveal"><span class="status live">● COMPLETED • LIVE</span><h3>Rock Paper Scissors</h3><p>An interactive Rock Paper Scissors game developed by BCST.</p><a class="btn primary" href="https://rock-paper-scissors-bcst.vercel.app/" target="_blank" rel="noopener noreferrer">Play Game ↗</a></article>
-<article class="panel card project-card reveal"><span class="status">● DEVELOPMENT</span><h3>Currency Converter</h3><p>A currency conversion project currently in development.</p><span class="tag">In Development</span></article>
-</div>
-</div>
-</section>
+    <!-- WHAT WE DO -->
+    <section id="services" style="background:#071120">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <div class="section-tag">OUR EXPERTISE</div>
+          <h2 class="section-title">What We <span>Do</span></h2>
+          <p class="section-description">
+            We explore different areas of technology and creativity
+            through our two specialised divisions.
+          </p>
+        </div>
 
-<section id="products">
-<div class="container">
-<div class="section-head reveal"><div class="eyebrow">Our Product Vision</div><h2>Products & <span class="gradient">Innovation</span></h2><p>Future product concepts being planned and developed under the BCST vision.</p></div>
-<div class="grid two">
-<article class="panel card product-card reveal">
-<span class="status">● PLANNING / DEVELOPMENT</span>
-<div class="product-line"></div>
-<h3>Lumexa</h3>
-<p>An AI-powered content and media platform concept. Website development is planned before the app.</p>
-<p style="margin-top:15px">Planned focus: content discovery, creative tools, video experiences and personalised media.</p>
-</article>
-<article class="panel card product-card reveal">
-<span class="status">● PLANNING</span>
-<div class="product-line"></div>
-<h3>Senthial</h3>
-<p>An AI-powered business and security platform concept with multiple planned modules.</p>
-<p style="margin-top:15px">Planned focus: business workflows, AI assistance, support and digital security tools.</p>
-</article>
-</div>
-</div>
-</section>
+        <div class="showcase">
+          <article class="showcase-card reveal">
+            <div class="showcase-icon">🤖</div>
+            <h3>AI Development</h3>
+            <p>Exploring artificial intelligence and intelligent software experiences.</p>
+          </article>
+          <article class="showcase-card reveal">
+            <div class="showcase-icon">🛡️</div>
+            <h3>Cybersecurity</h3>
+            <p>Learning digital security, responsible security practices and protection.</p>
+          </article>
+          <article class="showcase-card reveal">
+            <div class="showcase-icon">💻</div>
+            <h3>Software Development</h3>
+            <p>Building applications, software solutions and useful digital products.</p>
+          </article>
+          <article class="showcase-card reveal">
+            <div class="showcase-icon">🌐</div>
+            <h3>Web Development</h3>
+            <p>Creating responsive, modern and user-friendly websites.</p>
+          </article>
+          <article class="showcase-card reveal">
+            <div class="showcase-icon">🎨</div>
+            <h3>UI/UX & Graphic Design</h3>
+            <p>Designing attractive interfaces, graphics and digital experiences.</p>
+          </article>
+          <article class="showcase-card reveal">
+            <div class="showcase-icon">🎬</div>
+            <h3>Video Production</h3>
+            <p>Creating videos, visual content and digital media designs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<!-- EVENTS ARE TEXT CARDS, NOT IMAGE CARDS -->
-<section id="events" style="background:#081321">
-<div class="container">
-<div class="section-head reveal">
-<div class="eyebrow">Our Calendar & Activities</div>
-<h2 id="eventHeading">BCST <span class="gradient">Events</span></h2>
-<p id="eventDescription">Explore planned organisational development and technology activities.</p>
-</div>
-<div class="grid three" id="eventGrid"></div>
-<div class="updates-banner hidden" id="updatesFallback">
-<div class="eyebrow">BCST Updates</div>
-<h2>What's Happening at <span class="gradient">BCST?</span></h2>
-<p class="muted">There are currently no upcoming events listed. Explore our latest work and ongoing initiatives.</p>
-<div class="grid three" style="margin-top:20px">
-<article class="panel update-item"><span class="tag">Projects</span><h3>Software Development</h3><p>Explore BCST's completed games and ongoing software projects.</p><a class="view-profile" href="#projects">Explore Projects →</a></article>
-<article class="panel update-item"><span class="tag">Innovation</span><h3>Product Development</h3><p>Discover product concepts including Lumexa and Senthial.</p><a class="view-profile" href="#products">Explore Products →</a></article>
-<article class="panel update-item"><span class="tag">Community</span><h3>Join the BCST Journey</h3><p>Learn more about BCST membership and Friends of BCST.</p><a class="view-profile" href="friend.html">Explore Friends →</a></article>
-</div>
-</div>
-</div>
-</section>
+    <!-- DIVISIONS -->
+    <section id="divisions">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <div class="section-tag">OUR STRUCTURE</div>
+          <h2 class="section-title">Our <span>Divisions</span></h2>
+          <p class="section-description">
+            Two specialised divisions working across technology and creativity.
+          </p>
+        </div>
 
-<section id="roadmap">
-<div class="container">
-<div class="section-head reveal"><div class="eyebrow">Where We Are Going</div><h2>Development <span class="gradient">Roadmap</span></h2><p>Our planned areas of growth and future development.</p></div>
-<div class="roadmap">
-<div class="roadmap-item reveal"><strong>01 — Software</strong><p>Continue developing websites, games, applications and useful digital tools.</p></div>
-<div class="roadmap-item reveal"><strong>02 — Products</strong><p>Work on future BCST products including Lumexa, Senthial and other ideas.</p></div>
-<div class="roadmap-item reveal"><strong>03 — Academy</strong><p>Develop educational courses and structured learning content under BCST Academy.</p></div>
-<div class="roadmap-item reveal"><strong>04 — Community</strong><p>Build the BCST membership and Friends of BCST programmes.</p></div>
-<div class="roadmap-item reveal"><strong>05 — Innovation</strong><p>Explore new technology ideas, research and responsible product development.</p></div>
-</div>
-</div>
-</section>
+        <div class="division-grid">
+          <article class="division-card reveal">
+            <div class="division-image">
+              <img src="assets/images/cyber-sheild.png" alt="CyberShield Division">
+            </div>
+            <div class="division-content">
+              <h3>CyberShield</h3>
+              <p>
+                Our technology and cybersecurity division focuses on
+                responsible security, software engineering and digital innovation.
+              </p>
+              <div class="tag-list">
+                <span class="tag">AI Development</span>
+                <span class="tag">Programming</span>
+                <span class="tag">Software Development</span>
+                <span class="tag">Web Development</span>
+                <span class="tag">UI/UX Design</span>
+                <span class="tag">Cybersecurity</span>
+              </div>
+            </div>
+          </article>
 
-<section id="academy">
-<div class="container">
-<div class="academy-banner reveal">
-<div class="eyebrow">Learn With BCST</div>
-<h3>Welcome to <span class="gradient">BCST Academy</span></h3>
-<p>BCST is working on educational courses to help learners understand technology, develop practical skills and explore software and cybersecurity concepts.</p>
-<div class="btn-row"><span class="tag">Courses In Development</span></div>
-</div>
-<div class="grid three" style="margin-top:20px">
-<article class="panel card course-card reveal"><div class="course-icon">⌘</div><h3>Programming & Coding</h3><p>Planned learning content around programming fundamentals and software development.</p><div class="coming">COMING SOON</div></article>
-<article class="panel card course-card reveal"><div class="course-icon">◇</div><h3>Web Development</h3><p>Planned learning content about websites, front-end development and web technologies.</p><div class="coming">COMING SOON</div></article>
-<article class="panel card course-card reveal"><div class="course-icon">⬡</div><h3>Cybersecurity Awareness</h3><p>Planned educational content about digital safety and responsible defensive security.</p><div class="coming">COMING SOON</div></article>
-</div>
-</div>
-</section>
+          <article class="division-card reveal">
+            <div class="division-image">
+              <img src="assets/images/core-tech.png" alt="CoreTech Division">
+            </div>
+            <div class="division-content">
+              <h3>CoreTech</h3>
+              <p>
+                Our creative division focuses on visual communication,
+                digital media, branding and graphic experiences.
+              </p>
+              <div class="tag-list">
+                <span class="tag">Video Editing</span>
+                <span class="tag">Video Designing</span>
+                <span class="tag">Graphic Editing</span>
+                <span class="tag">Graphic Designing</span>
+                <span class="tag">Branding</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<section id="join" style="background:#081321">
-<div class="container">
-<div class="section-head reveal"><div class="eyebrow">Become Part of BCST</div><h2>Join <span class="gradient">BCST</span></h2><p>Interested in becoming a member? Explore the membership programme and submit an application.</p></div>
-<div class="panel card reveal">
-<span class="tag">Membership Programme</span><h3>Build With Us.</h3>
-<p class="muted">Explore opportunities to contribute to software, design, technology and responsible cybersecurity projects.</p>
-<div class="btn-row"><a class="btn primary" href="join.html">Explore Membership & Apply →</a></div>
-<p class="muted" style="font-size:12px;margin-top:14px">Applications are subject to review. Submitting a form does not guarantee membership.</p>
-</div>
-</div>
-</section>
+    <!-- TEAM -->
+    <section id="team" style="background:#071120">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <div class="section-tag">THE PEOPLE BEHIND BCST</div>
+          <h2 class="section-title">Meet Our <span>Team</span></h2>
+          <p class="section-description">
+            A team driven by curiosity, technology, creativity and collaboration.
+          </p>
+        </div>
 
-<section id="friends">
-<div class="container">
-<div class="section-head reveal"><div class="eyebrow">Friends of BCST</div><h2>Be a Friend. <span class="gradient">Support Innovation.</span></h2><p>Stay connected with BCST and explore selected benefits offered through the Friends programme.</p></div>
-<div class="grid two">
-<article class="panel card reveal">
-<span class="tag">Friends Programme</span><h3>Exclusive Friend Benefits</h3>
-<p>Friends may receive selected benefits when BCST products and services become available.</p>
-<ul style="padding-left:20px;color:var(--muted);font-size:13px;margin:16px 0">
-<li>Special discounts on selected products</li><li>Reduced pricing on selected services</li><li>Exclusive offers where available</li><li>Information about new BCST products</li>
-</ul>
-<p class="muted" style="font-size:13px">Friends may also enquire about voluntary support for BCST's technology development. No ownership, profit or guaranteed returns are offered in exchange for support.</p>
-<div class="btn-row"><a class="btn primary" href="friend.html">Explore Friends Programme →</a></div>
-</article>
-<article class="panel card reveal" style="display:flex;align-items:center;justify-content:center;text-align:center">
-<img src="assets/images/bcst-logo.png" alt="BCST logo" style="width:130px;height:130px;object-fit:contain;margin:0 auto 15px">
-<h3>Connect. Support. Grow Together.</h3><p>Become part of the BCST community journey.</p>
-<a class="btn outline" href="friend.html" style="margin-top:18px">Become a BCST Friend ↗</a>
-</article>
-</div>
-</div>
-</section>
+        <div class="team-grid">
+          <article class="team-card reveal">
+            <div class="team-photo">
+              <img src="assets/images/SHAVEZ.jpg" alt="Shavez"
+                   onerror="this.src='assets/images/bcst-logo.png'">
+            </div>
+            <div class="team-info">
+              <h3>Mohammad Shavez Wali Khan</h3>
+              <p>Co-Founder, Director & Lead Developer</p>
+              <a class="btn btn-outline" href="https://mohammad-shavez-wali-khan-profile.vercel.app/" target="_blank" rel="noopener">View Profile ↗</a>
+            </div>
+          </article>
 
-<section id="faq">
-<div class="container">
-<div class="section-head reveal"><div class="eyebrow">Need Help?</div><h2>Frequently Asked <span class="gradient">Questions</span></h2></div>
-<div class="faq-list">
-<div class="faq-item reveal"><button class="faq-question">What is BCST? <span>＋</span></button><div class="faq-answer">BCST stands for Black Core Software Technologies, an organisation focused on software development, cybersecurity and innovation.</div></div>
-<div class="faq-item reveal"><button class="faq-question">What are the BCST divisions? <span>＋</span></button><div class="faq-answer">BCST has CoreTech and CyberShield divisions.</div></div>
-<div class="faq-item reveal"><button class="faq-question">Can I join BCST? <span>＋</span></button><div class="faq-answer">You can explore the membership programme and submit an application enquiry through the Join BCST page. Applications are subject to review.</div></div>
-<div class="faq-item reveal"><button class="faq-question">Are BCST courses available? <span>＋</span></button><div class="faq-answer">BCST Academy courses are currently in development. Availability will be announced when they are ready.</div></div>
-<div class="faq-item reveal"><button class="faq-question">What is Friends of BCST? <span>＋</span></button><div class="faq-answer">Friends of BCST is a community programme with selected product discounts and an option to enquire about voluntary financial support.</div></div>
-<div class="faq-item reveal"><button class="faq-question">Can I make a payment on this website? <span>＋</span></button><div class="faq-answer">No. The website currently provides information and enquiries only. It does not process payments.</div></div>
-</div>
-</div>
-</section>
+          <article class="team-card reveal">
+            <div class="team-photo">
+              <img src="assets/images/OM.jpeg" alt="Om Bhandari"
+                   onerror="this.src='assets/images/bcst-logo.png'">
+            </div>
+            <div class="team-info">
+              <h3>Om Bhandari</h3>
+              <p>CEO, Co-Founder & Senior Developer</p>
+              <a class="btn btn-outline" href="https://om-bhandari-profile.vercel.app/" target="_blank" rel="noopener">View Profile ↗</a>
+            </div>
+          </article>
 
-<section id="contact" style="background:#081321">
-<div class="container">
-<div class="panel contact-box reveal">
-<div class="eyebrow">Connect With Us</div>
-<h2 style="font-size:clamp(30px,5vw,45px)">Let's Build The <span class="gradient">Future.</span></h2>
-<p>Connect with Black Core Software Technologies through our official communication channels.</p>
-<div class="contact-links">
-<a class="btn primary" href="mailto:blackcoresoftwaretechnologies7@gmail.com">Email BCST ↗</a>
-<a class="btn outline" href="https://www.youtube.com/@BlackCoreSoftwareTechnologies" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
-<a class="btn outline" href="https://www.instagram.com/bcst_01/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-</div>
-<p style="margin-top:20px;font-size:13px">blackcoresoftwaretechnologies7@gmail.com</p>
-</div>
-</div>
-</section>
-</main>
+          <article class="team-card reveal">
+            <div class="team-photo">
+              <img src="assets/images/UVAIS BHAI.jpeg" alt="Mohammad Uvais Wali Khan"
+                   onerror="this.src='assets/images/bcst-logo.png'">
+            </div>
+            <div class="team-info">
+              <h3>Mohammad Uvais Wali Khan</h3>
+              <p>Co-Founder, Coach & Technical Mentor</p>
+            </div>
+          </article>
 
-<footer>
-<div class="container">
-<div class="footer-main">
-<div>
-<a class="brand" href="#home"><img src="assets/images/bcst-logo.png" alt="BCST Logo"><span><strong>BCST</strong><small>BLACK CORE SOFTWARE TECHNOLOGIES</small></span></a>
-<p style="margin-top:14px">Learn • Develop • Innovate</p><p>Innovation. Security. Excellence.</p>
-</div>
-<div class="footer-links">
-<a href="#about">About</a><a href="#team">Team</a><a href="#projects">Projects</a><a href="join.html">Join BCST</a><a href="friend.html">Friends</a><a href="#contact">Contact</a>
-</div>
-</div>
-<div style="border-top:1px solid var(--line);margin-top:25px;padding-top:20px">
-<p style="font-size:12px;color:var(--muted)">© <span id="year"></span> Black Core Software Technologies. All rights reserved.</p>
-</div>
-</div>
-</footer>
+          <article class="team-card reveal">
+            <div class="team-photo">
+              <img src="assets/images/dhruv.jpg" alt="Dhruv Negi"
+                   onerror="this.src='assets/images/bcst-logo.png'">
+            </div>
+            <div class="team-info">
+              <h3>Dhruv Negi</h3>
+              <p>Chief Video and Graphic Designer</p>
+              <a class="btn btn-outline" href="https://dhruv-negi-profile.vercel.app/" target="_blank" rel="noopener">View Profile ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-<button class="back-top hidden" id="backTop" aria-label="Back to top">↑</button>
+    <!-- INTRO VIDEO -->
+    <section id="intro">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <div class="section-tag">DISCOVER OUR WORK</div>
+          <h2 class="section-title">Explore <span>BCST</span></h2>
+          <p class="section-description">
+            Get to know our organisation, divisions and technology journey.
+          </p>
+        </div>
+        <div class="video-box reveal">
+          <video controls preload="metadata" poster="assets/images/bcst-logo.png">
+            <source src="assets/videos/bcc-intro.mp4" type="video/mp4">
+            Your browser does not support HTML video.
+          </video>
+        </div>
+      </div>
+    </section>
 
-<script>
-/* MOBILE NAVIGATION */
-const menuBtn=document.getElementById("menuBtn");
-const navLinks=document.getElementById("navLinks");
-menuBtn.addEventListener("click",()=>{
-navLinks.classList.toggle("open");
-menuBtn.textContent=navLinks.classList.contains("open")?"×":"☰";
-});
-navLinks.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
-navLinks.classList.remove("open");menuBtn.textContent="☰";
-}));
+    <!-- PROJECTS -->
+    <section id="projects" style="background:#071120">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <div class="section-tag">WHAT WE HAVE BUILT</div>
+          <h2 class="section-title">Our <span>Projects</span></h2>
+          <p class="section-description">
+            Explore selected projects created and developed by our team.
+          </p>
+        </div>
 
-/* HERO SLIDER */
-const heroSlides=[...document.querySelectorAll(".hero-slide")];
-let heroIndex=0,heroTimer;
-function showHero(index){
-heroSlides.forEach((slide,i)=>slide.classList.toggle("active",i===index));
-heroIndex=index;
-}
-function nextHero(){showHero((heroIndex+1)%heroSlides.length)}
-function previousHero(){showHero((heroIndex-1+heroSlides.length)%heroSlides.length)}
-function startHeroTimer(){clearInterval(heroTimer);heroTimer=setInterval(nextHero,5500)}
-document.getElementById("heroNext").addEventListener("click",()=>{nextHero();startHeroTimer()});
-document.getElementById("heroPrev").addEventListener("click",()=>{previousHero();startHeroTimer()});
-startHeroTimer();
+        <div class="card-grid">
+          <article class="info-card reveal">
+            <div class="card-icon">⭕</div>
+            <h3>Tic Tac Toe</h3>
+            <p>A browser-based classic Tic Tac Toe game project.</p>
+            <a href="https://tic-tac-toe-bcst.vercel.app/" target="_blank" rel="noopener">Play Project ↗</a>
+            <span class="status">Available</span>
+          </article>
 
-/* BACKGROUND MUSIC */
-const bgMusic=document.getElementById("bgMusic");
-const musicBtn=document.getElementById("musicBtn");
-const musicText=document.getElementById("musicText");
-musicBtn.addEventListener("click",async()=>{
-if(bgMusic.paused){
-try{
-await bgMusic.play();
-musicBtn.classList.add("playing");
-musicText.textContent="Music On";
-musicBtn.setAttribute("aria-label","Pause background music");
-}catch(error){
-musicText.textContent="Audio unavailable";
-}
-}else{
-bgMusic.pause();
-musicBtn.classList.remove("playing");
-musicText.textContent="Music Off";
-musicBtn.setAttribute("aria-label","Play background music");
-}
-});
+          <article class="info-card reveal">
+            <div class="card-icon">✊</div>
+            <h3>Rock Paper Scissors</h3>
+            <p>An interactive Rock Paper Scissors game experience.</p>
+            <a href="https://rock-paper-scissors-bcst.vercel.app/" target="_blank" rel="noopener">Play Project ↗</a>
+            <span class="status">Available</span>
+          </article>
 
-/* INTERACTIVE WHAT WE DO SHOWCASE */
-const showcaseData=[
-{
-category:"Software Development",
-title:"Turning ideas into digital experiences.",
-points:[
-["Websites & Applications","Building responsive digital products"],
-["Programming","Learning and creating software solutions"],
-["Product Development","Exploring useful technology concepts"]
-],
-link:"#projects",linkText:"Explore projects →"
-},
-{
-category:"Cybersecurity",
-title:"Making digital experiences safer.",
-points:[
-["Digital Safety","Promoting safer online practices"],
-["Defensive Security","Learning responsible protection methods"],
-["Security Awareness","Understanding modern cyber risks"]
-],
-link:"#divisions",linkText:"Explore CyberShield →"
-},
-{
-category:"Creative Design",
-title:"Giving technology a visual identity.",
-points:[
-["Graphic Design","Creating visual communication"],
-["Video Production","Developing official digital content"],
-["UI & UX","Designing useful user experiences"]
-],
-link:"#team",linkText:"Meet our team →"
-},
-{
-category:"Innovation & Products",
-title:"Exploring ideas for what comes next.",
-points:[
-["Lumexa","An AI-powered content and media platform concept"],
-["Senthial","An AI-powered business and security platform concept"],
-["Research & Development","Exploring new technology possibilities"]
-],
-link:"#products",linkText:"Explore product concepts →"
-}
-];
-let showcaseIndex=0;
-const showcaseTabs=[...document.querySelectorAll("#showcaseTabs button")];
-function showShowcase(index){
-showcaseIndex=index;
-const item=showcaseData[index];
-document.getElementById("showcaseCategory").textContent=item.category;
-document.getElementById("showcaseHeading").textContent=item.title;
-document.getElementById("showcaseNumber").textContent="0"+(index+1);
-document.getElementById("showcasePoints").innerHTML=item.points.map(point=>
-`<div class="showcase-point"><b>—</b><div><strong>${point[0]}</strong><span>${point[1]}</span></div></div>`
-).join("");
-document.getElementById("showcaseLink").href=item.link;
-document.getElementById("showcaseLink").textContent=item.linkText;
-document.getElementById("showcaseTitle").innerHTML=
-index===0?'We build technology that <em>creates possibilities.</em>':
-index===1?'We make digital spaces <em>safer and smarter.</em>':
-index===2?'We turn creativity into <em>digital experiences.</em>':
-'We explore ideas that <em>shape tomorrow.</em>';
-showcaseTabs.forEach((tab,i)=>tab.classList.toggle("active",i===index));
-}
-showcaseTabs.forEach((tab,i)=>tab.addEventListener("click",()=>showShowcase(i)));
-let showcaseTimer=setInterval(()=>showShowcase((showcaseIndex+1)%showcaseData.length),6500);
-showcaseTabs.forEach(tab=>tab.addEventListener("click",()=>{
-clearInterval(showcaseTimer);
-showcaseTimer=setInterval(()=>showShowcase((showcaseIndex+1)%showcaseData.length),6500);
-}));
+          <article class="info-card reveal">
+            <div class="card-icon">💱</div>
+            <h3>Currency Converter</h3>
+            <p>A planned project focused on currency conversion and exchange information.</p>
+            <span class="status">In Development</span>
+          </article>
+        </div>
+      </div>
+    </section>
 
-/* TEAM PROFILE MODAL */
-const profileModal=document.getElementById("profileModal");
-const profileImage=document.getElementById("profileImage");
-const profileName=document.getElementById("profileName");
-const profileRole=document.getElementById("profileRole");
-const profileDescription=document.getElementById("profileDescription");
-const profileLink=document.getElementById("profileLink");
-document.querySelectorAll(".member-card").forEach(card=>{
-card.addEventListener("click",()=>{
-profileImage.src=card.dataset.image;
-profileName.textContent=card.dataset.name;
-profileRole.textContent=card.dataset.role;
-profileDescription.textContent=card.dataset.description;
-if(card.dataset.link){
-profileLink.href=card.dataset.link;
-profileLink.classList.remove("hidden");
-}else{
-profileLink.classList.add("hidden");
-profileLink.removeAttribute("href");
-}
-profileModal.classList.add("show");
-document.body.style.overflow="hidden";
-});
-});
-function closeProfile(){
-profileModal.classList.remove("show");
-document.body.style.overflow="";
-}
-document.getElementById("closeProfile").addEventListener("click",closeProfile);
-document.getElementById("profileCloseBottom").addEventListener("click",closeProfile);
-profileModal.addEventListener("click",event=>{if(event.target===profileModal)closeProfile()});
-document.addEventListener("keydown",event=>{if(event.key==="Escape")closeProfile()});
+    <!-- PRODUCTS -->
+    <section id="products">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <div class="section-tag">FUTURE INNOVATIONS</div>
+          <h2 class="section-title">Our <span>Products</span></h2>
+          <p class="section-description">
+            Ideas and platforms that we are exploring for the future.
+          </p>
+        </div>
 
-/* EVENTS: UPCOMING EVENTS ONLY; NO EVENT IMAGES */
-const events=[
-{date:"2026-12-15",label:"15 DECEMBER 2026",title:"BCST Project Review",description:"Review ongoing projects, discuss progress and identify improvements for upcoming development.",type:"PROJECT & DEVELOPMENT"}
-];
-const eventGrid=document.getElementById("eventGrid");
-const updatesFallback=document.getElementById("updatesFallback");
-const eventHeading=document.getElementById("eventHeading");
-const eventDescription=document.getElementById("eventDescription");
-function renderEvents(){
-const today=new Date();
-today.setHours(0,0,0,0);
-const upcoming=events.filter(event=>new Date(event.date+"T00:00:00")>=today);
-eventGrid.innerHTML="";
-if(upcoming.length){
-updatesFallback.classList.add("hidden");
-eventHeading.innerHTML='Upcoming <span class="gradient">BCST Events</span>';
-eventDescription.textContent="Explore upcoming BCST activities, events and development milestones.";
-upcoming.forEach(event=>{
-const article=document.createElement("article");
-article.className="panel event-card reveal";
-const date=document.createElement("div");
-date.className="event-date";date.textContent=event.label;
-const title=document.createElement("h3");title.textContent=event.title;
-const description=document.createElement("p");description.textContent=event.description;
-const type=document.createElement("span");type.className="event-label";type.textContent=event.type;
-article.append(date,title,description,type);
-eventGrid.appendChild(article);
-});
-}else{
-updatesFallback.classList.remove("hidden");
-eventHeading.innerHTML='BCST <span class="gradient">Updates</span>';
-eventDescription.textContent="No upcoming events are currently listed. Explore our latest work and initiatives.";
-}
-}
-renderEvents();
+        <div class="card-grid">
+          <article class="info-card reveal">
+            <div class="card-icon">🧠</div>
+            <h3>Senthial</h3>
+            <p>An AI-focused business and security platform concept designed to explore intelligent digital assistance and support.</p>
+            <span class="status">Planning</span>
+          </article>
+          <article class="info-card reveal">
+            <div class="card-icon">✨</div>
+            <h3>Lumexa</h3>
+            <p>A creative digital platform concept exploring content, media and modern technology experiences.</p>
+            <span class="status">Planning</span>
+          </article>
+          <article class="info-card reveal">
+            <div class="card-icon">🌌</div>
+            <h3>Infverse</h3>
+            <p>A future-oriented project concept focused on exploring new digital experiences.</p>
+            <span class="status">Planning</span>
+          </article>
+        </div>
+      </div>
+    </section>
 
-/* FAQ */
-document.querySelectorAll(".faq-question").forEach(button=>{
-button.addEventListener("click",()=>{
-const item=button.parentElement;
-item.classList.toggle("open");
-button.querySelector("span").textContent=item.classList.contains("open")?"−":"＋";
-});
-});
+    <!-- EVENTS -->
+    <section id="events" style="background:#071120">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <div class="section-tag">OUR ACTIVITIES</div>
+          <h2 class="section-title">BCST <span>Events</span></h2>
+          <p class="section-description">
+            Our planned technology, learning and organisation activities.
+          </p>
+        </div>
 
-/* SCROLL REVEAL */
-const observer=new IntersectionObserver(entries=>{
-entries.forEach(entry=>{
-if(entry.isIntersecting){
-entry.target.classList.add("visible");
-observer.unobserve(entry.target);
-}
-});
-},{threshold:.12});
-document.querySelectorAll(".reveal").forEach(element=>observer.observe(element));
+        <div class="event-list">
+          <article class="event reveal">
+            <div class="event-date">01 JAN<br>2027</div>
+            <div><h3>Coding Day</h3><p>A day dedicated to coding, programming and learning.</p></div>
+          </article>
+          <article class="event reveal">
+            <div class="event-date">10 APR<br>2027</div>
+            <div><h3>Tool Launch</h3><p>Showcasing a planned BCST tool and its features.</p></div>
+          </article>
+          <article class="event reveal">
+            <div class="event-date">15 MAY<br>2027</div>
+            <div><h3>Innovation Day</h3><p>Exploring creative ideas and technology concepts.</p></div>
+          </article>
+          <article class="event reveal">
+            <div class="event-date">JUNE<br>2027</div>
+            <div><h3>AI Development Activities</h3><p>Learning and exploring artificial intelligence development.</p></div>
+          </article>
+          <article class="event reveal">
+            <div class="event-date">11 JUN<br>2027</div>
+            <div><h3>Internal Hackathon</h3><p>A team-based opportunity to practise problem-solving and development.</p></div>
+          </article>
+          <article class="event reveal">
+            <div class="event-date">05 JUL<br>2027</div>
+            <div><h3>Security Practice</h3><p>Responsible cybersecurity learning and safe practice.</p></div>
+          </article>
+          <article class="event reveal">
+            <div class="event-date">15 AUG<br>2027</div>
+            <div><h3>Independence Day & BCST Foundation Day</h3><p>Celebrating India's Independence Day and BCST's foundation.</p></div>
+          </article>
+          <article class="event reveal">
+            <div class="event-date">28 AUG<br>2027</div>
+            <div><h3>Activation</h3><p>A planned organisation activity and team engagement.</p></div>
+          </article>
+          <article class="event reveal">
+            <div class="event-date">15 SEP<br>2027</div>
+            <div><h3>Technology Awareness</h3><p>Promoting awareness about technology and digital responsibility.</p></div>
+          </article>
+          <article class="event reveal">
+            <div class="event-date">15 DEC<br>2026</div>
+            <div><h3>BCST Project Review</h3><p>Reviewing project progress, ideas and development work.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-/* BACK TO TOP */
-const backTop=document.getElementById("backTop");
-backTop.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
-window.addEventListener("scroll",()=>backTop.classList.toggle("hidden",window.scrollY<500));
+    <!-- ROADMAP -->
+    <section id="roadmap">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <div class="section-tag">THE JOURNEY AHEAD</div>
+          <h2 class="section-title">Our <span>Roadmap</span></h2>
+          <p class="section-description">A direction for our learning, development and innovation journey.</p>
+        </div>
 
-/* FOOTER YEAR */
-document.getElementById("year").textContent=new Date().getFullYear();
-</script>
+        <div class="roadmap">
+          <div class="roadmap-item reveal">
+            <h3>Phase 01 — Foundation</h3>
+            <p>Build the organisation's identity, website, team structure and initial projects.</p>
+          </div>
+          <div class="roadmap-item reveal">
+            <h3>Phase 02 — Development</h3>
+            <p>Continue developing software projects, digital tools and creative work.</p>
+          </div>
+          <div class="roadmap-item reveal">
+            <h3>Phase 03 — Innovation</h3>
+            <p>Explore AI, new technologies and useful product concepts.</p>
+          </div>
+          <div class="roadmap-item reveal">
+            <h3>Phase 04 — Growth</h3>
+            <p>Build collaborations, improve our work and expand our technology community.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACADEMY -->
+    <section id="academy" style="background:#071120">
+      <div class="container">
+        <div class="academy-box reveal">
+          <div class="section-tag">LEARN • DEVELOP • INNOVATE</div>
+          <h2 class="section-title">BCST <span>Academy</span></h2>
+          <p>
+            Technology grows through continuous learning. BCST Academy is
+            a learning initiative concept focused on programming,
+            software development, cybersecurity awareness, AI and design.
+          </p>
+          <a href="mailto:blackcoresoftwaretechnologies7@gmail.com?subject=BCST%20Academy%20Enquiry" class="btn btn-primary">Academy Enquiry ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOIN & FRIEND -->
+    <section id="join">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <div class="section-tag">BE PART OF OUR JOURNEY</div>
+          <h2 class="section-title">Connect With <span>BCST</span></h2>
+          <p class="section-description">
+            Explore opportunities to connect with our organisation.
+          </p>
+        </div>
+
+        <div class="cta-grid">
+          <div class="cta-card reveal">
+            <div class="section-tag">JOIN OUR TEAM</div>
+            <h3>Become a BCST Member</h3>
+            <p>
+              Interested in technology, development, cybersecurity or
+              creative work? Learn about our membership process and apply.
+            </p>
+            <a href="join.html" class="btn btn-primary">Join BCST ↗</a>
+          </div>
+
+          <div class="cta-card reveal" id="friends">
+            <div class="section-tag">SUPPORT & CONNECT</div>
+            <h3>Become a BCST Friend</h3>
+            <p>
+              Connect with BCST by recommending our work, sharing ideas
+              or voluntarily supporting our journey.
+            </p>
+            <a href="friend.html" class="btn btn-outline">Friend Programme ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" style="background:#071120">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <div class="section-tag">HAVE QUESTIONS?</div>
+          <h2 class="section-title">Frequently Asked <span>Questions</span></h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item reveal">
+            <button class="faq-question"><span>What is BCST?</span><span>+</span></button>
+            <div class="faq-answer">BCST stands for Black Core Software Technologies, a technology-focused organisation exploring software, cybersecurity, AI and creative digital work.</div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-question"><span>What are the divisions of BCST?</span><span>+</span></button>
+            <div class="faq-answer">BCST has two divisions: CyberShield, focused on technology and cybersecurity, and CoreTech, focused on video and graphic design.</div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-question"><span>How can I join BCST?</span><span>+</span></button>
+            <div class="faq-answer">Visit our Join page and complete the application form. Applications are subject to the organisation's review process.</div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-question"><span>What is the BCST Friend Programme?</span><span>+</span></button>
+            <div class="faq-answer">It is a way to connect with BCST through recommendations, ideas and voluntary support. It is not an investment or a promise of financial returns.</div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-question"><span>Does BCST develop software?</span><span>+</span></button>
+            <div class="faq-answer">BCST explores software and web development through its projects and planned products.</div>
+          </div>
+          <div class="faq-item reveal">
+            <button class="faq-question"><span>How can I contact BCST?</span><span>+</span></button>
+            <div class="faq-answer">You can contact us through our official email address or social media links listed below.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-heading center reveal">
+          <div class="section-tag">GET IN TOUCH</div>
+          <h2 class="section-title">Contact <span>BCST</span></h2>
+          <p class="section-description">Have a question, idea or collaboration enquiry? Contact our team.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-details reveal">
+            <div class="contact-item">
+              <strong>Official Email</strong>
+              <a href="mailto:blackcoresoftwaretechnologies7@gmail.com">blackcoresoftwaretechnologies7@gmail.com</a>
+            </div>
+            <div class="contact-item">
+              <strong>Instagram</strong>
+              <a href="https://www.instagram.com/bcst_01/" target="_blank" rel="noopener">@bcst_01</a>
+            </div>
+            <div class="contact-item">
+              <strong>YouTube</strong>
+              <a href="https://www.youtube.com/@BlackCoreSoftwareTechnologies" target="_blank" rel="noopener">Black Core Software Technologies</a>
+            </div>
+            <div class="contact-item">
+              <strong>Official Website</strong>
+              <a href="https://black-core-software-technologies.vercel.app/" target="_blank" rel="noopener">black-core-software-technologies.vercel.app</a>
+            </div>
+          </div>
+
+          <div class="contact-panel reveal">
+            <h3>Let's Connect</h3>
+            <p>
+              We welcome genuine questions, ideas and opportunities
+              to collaborate on technology and creative projects.
+            </p>
+            <a href="mailto:blackcoresoftwaretechnologies7@gmail.com?subject=BCST%20Enquiry" class="btn btn-primary">Send an Email ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand">
+          <img src="assets/images/bcst-logo.png" alt="BCST Logo">
+          <div class="brand-name">
+            BCST
+            <small>BLACK CORE SOFTWARE TECHNOLOGIES</small>
+          </div>
+        </a>
+        <p>
+          Building ideas through software, cybersecurity, artificial
+          intelligence and creative technology.
+          <br><br>
+          <span class="gradient-text">Learn • Develop • Innovate</span>
+        </p>
+      </div>
+
+      <div class="footer-column">
+        <h3>Quick Links</h3>
+        <a href="#about">About Us</a>
+        <a href="#services">What We Do</a>
+        <a href="#divisions">Our Divisions</a>
+        <a href="#team">Our Team</a>
+        <a href="#projects">Projects</a>
+        <a href="#events">Events</a>
+      </div>
+
+      <div class="footer-column">
+        <h3>Connect</h3>
+        <a href="join.html">Join BCST</a>
+        <a href="friend.html">Friend Programme</a>
+        <a href="https://www.instagram.com/bcst_01/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="https://www.youtube.com/@BlackCoreSoftwareTechnologies" target="_blank" rel="noopener">YouTube ↗</a>
+        <a href="mailto:blackcoresoftwaretechnologies7@gmail.com">Email Us ↗</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Black Core Software Technologies. All rights reserved.</span>
+      <span>Designed & Developed by BCST</span>
+    </div>
+  </footer>
+
+  <button id="topBtn" aria-label="Back to top">↑</button>
+
+  <script>
+    // LOADER: Always hide, even if an image or video fails to load.
+    const loader = document.getElementById("loader");
+
+    function hideLoader() {
+      if (loader) loader.classList.add("hide");
+    }
+
+    window.addEventListener("load", hideLoader);
+    setTimeout(hideLoader, 3500);
+
+    // MOBILE NAVIGATION
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("active");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+    document.querySelectorAll("#navLinks a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    // FAQ ACCORDION
+    document.querySelectorAll(".faq-question").forEach(button => {
+      button.addEventListener("click", () => {
+        const item = button.closest(".faq-item");
+        const wasActive = item.classList.contains("active");
+
+        document.querySelectorAll(".faq-item").forEach(faq => {
+          faq.classList.remove("active");
+          faq.querySelector(".faq-question span:last-child").textContent = "+";
+        });
+
+        if (!wasActive) {
+          item.classList.add("active");
+          button.querySelector("span:last-child").textContent = "−";
+        }
+      });
+    });
+
+    // SCROLL REVEAL
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+      revealObserver.observe(element);
+    });
+
+    // BACK TO TOP
+    const topBtn = document.getElementById("topBtn");
+
+    window.addEventListener("scroll", () => {
+      topBtn.style.display = window.scrollY > 450 ? "block" : "none";
+    });
+
+    topBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // CURRENT YEAR
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
 </body>
 </html>
