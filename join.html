@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050b16">
-<meta name="description" content="Join Black Core Software Technologies and become part of our technology journey.">
+<meta name="description" content="Join Black Core Software Technologies.">
 <title>Join BCST | Black Core Software Technologies</title>
 <link rel="icon" type="image/png" href="assets/images/bcst-logo.png">
 
@@ -248,10 +248,7 @@ header{
 .card li{margin:6px 0}
 
 /* BENEFITS */
-.benefit{
-  padding:22px;
-  min-height:175px;
-}
+.benefit{padding:22px;min-height:175px}
 .benefit-icon{font-size:27px;color:var(--cyan)}
 .benefit h3{margin:10px 0 7px;font-size:17px}
 .benefit p{font-size:13px;color:var(--muted)}
@@ -268,11 +265,7 @@ header{
   border:1px solid var(--line);
   border-radius:13px;
 }
-.step-number{
-  color:var(--cyan);
-  font-size:25px;
-  font-weight:900;
-}
+.step-number{color:var(--cyan);font-size:25px;font-weight:900}
 .step h3{font-size:16px;margin:8px 0}
 .step p{font-size:12px;color:var(--muted)}
 
@@ -292,9 +285,106 @@ header{
   max-width:680px;
   margin:13px auto 0;
 }
-.apply-note{
-  font-size:12px!important;
-  margin-top:18px!important;
+.apply-note{font-size:12px!important;margin-top:18px!important}
+
+/* FORM */
+.application-form{
+  max-width:850px;
+  margin:35px auto 0;
+  padding:30px;
+  text-align:left;
+  background:linear-gradient(145deg,#0e2037,#091526);
+  border:1px solid var(--line);
+  border-radius:18px;
+}
+.form-heading{
+  font-size:21px;
+  color:var(--cyan);
+  margin-bottom:20px;
+}
+.form-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:18px;
+}
+.form-group{display:flex;flex-direction:column;gap:7px}
+.form-group.full{grid-column:1/-1}
+.form-group label{
+  font-size:13px;
+  font-weight:700;
+  color:#dceafa;
+}
+.form-group input,
+.form-group select,
+.form-group textarea{
+  width:100%;
+  padding:13px 14px;
+  border:1px solid var(--line);
+  border-radius:9px;
+  background:#071323;
+  color:white;
+  outline:none;
+  font:inherit;
+  font-size:14px;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+  border-color:var(--cyan);
+  box-shadow:0 0 0 3px #42e8ff15;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder{color:#71849c}
+.form-group select option{background:#071323;color:white}
+.form-group textarea{min-height:115px;resize:vertical}
+.checkbox-row{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  color:var(--muted);
+  font-size:13px;
+  margin-top:20px;
+}
+.checkbox-row input{
+  margin-top:5px;
+  accent-color:var(--cyan);
+}
+.form-submit{
+  width:100%;
+  margin-top:22px;
+  border:0;
+  padding:15px;
+  border-radius:10px;
+  color:#03101b;
+  background:linear-gradient(110deg,#1686e7,#37d5e5);
+  font-weight:900;
+  font-size:15px;
+}
+.form-submit:disabled{opacity:.6;cursor:not-allowed}
+.form-status{
+  display:none;
+  margin-top:18px;
+  padding:13px;
+  border-radius:9px;
+  font-size:14px;
+  text-align:center;
+}
+.form-status.success{
+  display:block;
+  color:#8fffd2;
+  background:#123d32;
+  border:1px solid #48e0ae55;
+}
+.form-status.error{
+  display:block;
+  color:#ffb4b4;
+  background:#401d28;
+  border:1px solid #ff777755;
+}
+.hp-field{
+  position:absolute;
+  left:-9999px;
+  opacity:0;
 }
 
 /* FAQ */
@@ -375,6 +465,9 @@ footer{
   .hero-visual{min-height:220px}
   .hero-visual img{height:220px}
   .apply-box{padding:25px 18px}
+  .application-form{padding:20px 15px}
+  .form-grid{grid-template-columns:1fr}
+  .form-group.full{grid-column:auto}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
@@ -491,8 +584,6 @@ footer{
     </div>
 
     <div class="grid two">
-
-      <!-- CORETECH -->
       <article class="panel card">
         <div class="division-icon">CT</div>
         <span class="tag">DIVISION 01</span>
@@ -508,7 +599,6 @@ footer{
         </ul>
       </article>
 
-      <!-- CYBERSHIELD -->
       <article class="panel card">
         <div class="division-icon">CS</div>
         <span class="tag">DIVISION 02</span>
@@ -523,7 +613,6 @@ footer{
           <li>Digital Technology Solutions</li>
         </ul>
       </article>
-
     </div>
   </div>
 </section>
@@ -538,7 +627,6 @@ footer{
     </div>
 
     <div class="grid three">
-
       <article class="panel benefit">
         <div class="benefit-icon">⌘</div>
         <h3>AI & Programming</h3>
@@ -574,7 +662,6 @@ footer{
         <h3>Teamwork</h3>
         <p>Collaborate, communicate and contribute to shared goals.</p>
       </article>
-
     </div>
   </div>
 </section>
@@ -598,7 +685,7 @@ footer{
       <article class="step">
         <div class="step-number">02</div>
         <h3>Apply</h3>
-        <p>Submit your membership application through the official form.</p>
+        <p>Submit your membership application through the form.</p>
       </article>
 
       <article class="step">
@@ -624,25 +711,172 @@ footer{
       <h2>Ready to Join <span class="gradient">BCST?</span></h2>
       <p>
         Interested in becoming part of Black Core Software Technologies?
-        Submit your application through our official membership form.
+        Complete the application form below.
       </p>
-
-      <div class="btn-row" style="justify-content:center">
-        <a
-          class="btn primary"
-          href="https://form.jotform.com/263402448762055"
-          target="_blank"
-          rel="noopener noreferrer">
-          Open Membership Application ↗
-        </a>
-        <a class="btn outline" href="index.html">Back to Website</a>
-      </div>
-
       <p class="apply-note">
         Applications are subject to review. Submitting an application
         does not guarantee membership.
       </p>
     </div>
+
+    <form
+      class="application-form"
+      id="joinForm"
+      action="https://formspree.io/f/myejlddr"
+      method="POST">
+
+      <h3 class="form-heading">01 — Personal Information</h3>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="fullName">Full Name *</label>
+          <input type="text" id="fullName" name="Full Name"
+                 placeholder="Enter your full name" required maxlength="100">
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" name="Email"
+                 placeholder="Enter your email" required maxlength="150">
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone Number *</label>
+          <input type="tel" id="phone" name="Phone Number"
+                 placeholder="Enter your phone number" required maxlength="20">
+        </div>
+
+        <div class="form-group">
+          <label for="age">Age *</label>
+          <input type="number" id="age" name="Age"
+                 min="13" max="100" placeholder="Enter your age" required>
+        </div>
+
+        <div class="form-group">
+          <label for="city">City / Location *</label>
+          <input type="text" id="city" name="City"
+                 placeholder="Enter your city" required maxlength="100">
+        </div>
+
+        <div class="form-group">
+          <label for="country">Country *</label>
+          <input type="text" id="country" name="Country"
+                 placeholder="Enter your country" value="India" required>
+        </div>
+
+        <div class="form-group full">
+          <label for="education">Education / Current Occupation *</label>
+          <input type="text" id="education" name="Education"
+                 placeholder="Student, class, college or occupation" required>
+        </div>
+
+      </div>
+
+      <h3 class="form-heading" style="margin-top:30px">
+        02 — BCST Membership Details
+      </h3>
+
+      <div class="form-grid">
+
+        <div class="form-group">
+          <label for="division">Preferred Division *</label>
+          <select id="division" name="Preferred Division" required>
+            <option value="">Select Division</option>
+            <option value="CyberShield">CyberShield</option>
+            <option value="CoreTech">CoreTech</option>
+            <option value="Both">Both Divisions</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="role">Area of Interest *</label>
+          <select id="role" name="Area of Interest" required>
+            <option value="">Select Interest</option>
+            <option>AI Development</option>
+            <option>Programming</option>
+            <option>Software Development</option>
+            <option>Web Development</option>
+            <option>UI/UX Design</option>
+            <option>Video Editing</option>
+            <option>Video Designing</option>
+            <option>Graphic Editing</option>
+            <option>Graphic Designing</option>
+            <option>Posters and Banners</option>
+            <option>Multiple Areas</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-group full">
+          <label for="skills">Your Skills *</label>
+          <textarea id="skills" name="Skills"
+            placeholder="Describe your skills and abilities..."
+            required maxlength="2000"></textarea>
+        </div>
+
+        <div class="form-group full">
+          <label for="experience">Previous Experience</label>
+          <textarea id="experience" name="Previous Experience"
+            placeholder="Tell us about your projects, experience or learning journey..."
+            maxlength="2000"></textarea>
+        </div>
+
+        <div class="form-group full">
+          <label for="reason">Why do you want to join BCST? *</label>
+          <textarea id="reason" name="Reason for Joining"
+            placeholder="Tell us why you want to become a BCST member..."
+            required maxlength="2000"></textarea>
+        </div>
+
+        <div class="form-group full">
+          <label for="portfolio">Portfolio / GitHub / Website (Optional)</label>
+          <input type="url" id="portfolio" name="Portfolio Link"
+            placeholder="https://example.com">
+        </div>
+
+      </div>
+
+      <h3 class="form-heading" style="margin-top:30px">
+        03 — Consent & Declaration
+      </h3>
+
+      <label class="checkbox-row">
+        <input type="checkbox" name="Information Confirmation"
+               value="Confirmed" required>
+        <span>I confirm that the information provided in this application is accurate to the best of my knowledge. *</span>
+      </label>
+
+      <label class="checkbox-row">
+        <input type="checkbox" name="Review Agreement"
+               value="Agreed" required>
+        <span>I understand that submitting this application does not guarantee membership and that BCST may review my application. *</span>
+      </label>
+
+      <label class="checkbox-row">
+        <input type="checkbox" name="Communication Consent"
+               value="Agreed" required>
+        <span>I agree that BCST may contact me regarding this application. *</span>
+      </label>
+
+      <div class="hp-field" aria-hidden="true">
+        <label>Leave this field empty</label>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off">
+      </div>
+
+      <input type="hidden" name="_subject" value="New BCST Membership Application">
+
+      <button type="submit" class="form-submit" id="submitBtn">
+        Submit Membership Application ↗
+      </button>
+
+      <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+
+      <p class="apply-note">
+        Please check your details before submitting the application.
+      </p>
+
+    </form>
   </div>
 </section>
 
@@ -677,15 +911,14 @@ footer{
       <div class="faq-item">
         <button class="faq-question">How can I apply? <span>＋</span></button>
         <div class="faq-answer">
-          Use the Open Membership Application button on this page to access
-          the official application form.
+          Complete the membership application form on this page.
         </div>
       </div>
 
       <div class="faq-item">
         <button class="faq-question">Does applying guarantee membership? <span>＋</span></button>
         <div class="faq-answer">
-          No. All applications are subject to review. Submitting the form
+          No. All applications are subject to review. Submitting an application
           does not guarantee acceptance.
         </div>
       </div>
@@ -762,6 +995,55 @@ document.querySelectorAll(".faq-question").forEach(button=>{
     button.querySelector("span").textContent=
       item.classList.contains("open")?"−":"＋";
   });
+});
+
+/* FORM SUBMISSION */
+const joinForm=document.getElementById("joinForm");
+const formStatus=document.getElementById("formStatus");
+const submitBtn=document.getElementById("submitBtn");
+
+joinForm.addEventListener("submit",async function(event){
+  event.preventDefault();
+
+  formStatus.className="form-status";
+  formStatus.textContent="";
+
+  if(!joinForm.reportValidity()) return;
+
+  const endpoint=joinForm.getAttribute("action");
+
+  if(endpoint.includes("YOUR_FORMSPREE_ENDPOINT")){
+    formStatus.textContent="Please connect your Formspree endpoint first.";
+    formStatus.classList.add("error");
+    return;
+  }
+
+  submitBtn.disabled=true;
+  submitBtn.textContent="Submitting Application...";
+
+  try{
+    const response=await fetch(endpoint,{
+      method:"POST",
+      body:new FormData(joinForm),
+      headers:{Accept:"application/json"}
+    });
+
+    if(response.ok){
+      formStatus.textContent="Your BCST membership application has been submitted successfully!";
+      formStatus.classList.add("success");
+      joinForm.reset();
+    }else{
+      const result=await response.json().catch(()=>({}));
+      throw new Error(result.errors?.map(e=>e.message).join(", ") || "Submission failed. Please try again.");
+    }
+
+  }catch(error){
+    formStatus.textContent=error.message || "Something went wrong. Please try again.";
+    formStatus.classList.add("error");
+  }finally{
+    submitBtn.disabled=false;
+    submitBtn.textContent="Submit Membership Application ↗";
+  }
 });
 
 /* FOOTER YEAR */

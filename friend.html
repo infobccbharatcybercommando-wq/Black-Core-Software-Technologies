@@ -25,8 +25,10 @@
   --line:#203b59;
   --green:#48e0ae;
 }
+
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:95px}
+
 body{
   font-family:'Outfit',Arial,sans-serif;
   background:var(--bg);
@@ -34,16 +36,20 @@ body{
   line-height:1.7;
   overflow-x:hidden;
 }
+
 a{text-decoration:none;color:inherit}
 button{font:inherit;cursor:pointer}
 img{max-width:100%;display:block}
+
 .container{width:min(1150px,92%);margin:auto}
+
 .gradient{
   background:linear-gradient(90deg,var(--cyan),#9b9aff);
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent;
 }
+
 .eyebrow{
   color:var(--cyan);
   font-family:'Orbitron',sans-serif;
@@ -53,13 +59,16 @@ img{max-width:100%;display:block}
   text-transform:uppercase;
   margin-bottom:12px;
 }
+
 section{padding:85px 0}
+
 .panel{
   background:linear-gradient(145deg,#0e2037,#091526);
   border:1px solid var(--line);
   border-radius:16px;
   overflow:hidden;
 }
+
 .btn{
   display:inline-flex;
   align-items:center;
@@ -75,16 +84,19 @@ section{padding:85px 0}
   font-weight:800;
   transition:.25s;
 }
+
 .btn:hover{
   transform:translateY(-3px);
   border-color:var(--cyan);
   box-shadow:0 8px 25px #42e8ff20;
 }
+
 .btn.primary{
   background:linear-gradient(110deg,#1686e7,#37d5e5);
   color:#03101b;
   border:0;
 }
+
 .btn.outline{border-color:var(--cyan);background:transparent;color:var(--cyan)}
 .btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
 
@@ -100,7 +112,9 @@ section{padding:85px 0}
   background:#030812;
   transition:opacity .5s,visibility .5s;
 }
+
 #bcstLoader.hide{opacity:0;visibility:hidden;pointer-events:none}
+
 .loader-logo{
   width:95px;
   height:95px;
@@ -108,18 +122,21 @@ section{padding:85px 0}
   animation:loaderPulse 1.5s infinite;
   margin-bottom:20px;
 }
+
 .loader-name{
   font-family:'Orbitron',sans-serif;
   font-size:24px;
   letter-spacing:5px;
   color:var(--cyan);
 }
+
 .loader-caption{
   color:var(--muted);
   font-size:10px;
   letter-spacing:3px;
   margin-top:8px;
 }
+
 .loader-track{
   width:180px;
   height:3px;
@@ -128,6 +145,7 @@ section{padding:85px 0}
   overflow:hidden;
   border-radius:10px;
 }
+
 .loader-track:after{
   content:"";
   display:block;
@@ -136,9 +154,11 @@ section{padding:85px 0}
   background:var(--cyan);
   animation:loaderMove 1.2s infinite;
 }
+
 @keyframes loaderPulse{
   50%{transform:scale(1.08);filter:drop-shadow(0 0 18px var(--cyan))}
 }
+
 @keyframes loaderMove{
   from{transform:translateX(-110%)}
   to{transform:translateX(280%)}
@@ -153,6 +173,7 @@ header{
   backdrop-filter:blur(18px);
   border-bottom:1px solid #203b5970;
 }
+
 .navbar{
   min-height:78px;
   display:flex;
@@ -160,23 +181,28 @@ header{
   justify-content:space-between;
   gap:20px;
 }
+
 .brand{display:flex;align-items:center;gap:11px}
 .brand img{width:47px;height:47px;object-fit:contain}
+
 .brand strong{
   display:block;
   font-family:'Orbitron',sans-serif;
   font-size:17px;
-  letter-spacing:1.5px
+  letter-spacing:1.5px;
 }
+
 .brand small{
   display:block;
   color:var(--cyan);
   font-size:9px;
-  letter-spacing:1px
+  letter-spacing:1px;
 }
+
 .nav-links{display:flex;align-items:center;gap:18px}
 .nav-links a{font-size:12px;font-weight:800;color:#c5d2e2}
 .nav-links a:hover{color:var(--cyan)}
+
 .menu-btn{
   display:none;
   width:43px;height:43px;
@@ -197,6 +223,7 @@ header{
     radial-gradient(ellipse at 80% 20%,#123e6850,transparent 45%),
     radial-gradient(ellipse at 10% 85%,#126a7950,transparent 40%);
 }
+
 .hero:before{
   content:"";
   position:absolute;
@@ -208,6 +235,7 @@ header{
     linear-gradient(90deg,#42e8ff12 1px,transparent 1px);
   background-size:50px 50px;
 }
+
 .hero-inner{
   position:relative;
   display:grid;
@@ -215,6 +243,7 @@ header{
   gap:50px;
   align-items:center;
 }
+
 .hero-label{
   display:inline-flex;
   align-items:center;
@@ -229,24 +258,28 @@ header{
   letter-spacing:1px;
   margin-bottom:23px;
 }
+
 .dot{
   width:7px;height:7px;
   border-radius:50%;
   background:var(--green);
   box-shadow:0 0 12px var(--green);
 }
+
 .hero h1{
   font-family:'Orbitron',sans-serif;
   font-size:clamp(38px,6vw,70px);
   line-height:1.12;
   letter-spacing:-2px;
 }
+
 .hero-copy p{
   color:var(--muted);
   font-size:16px;
   margin-top:22px;
   max-width:590px;
 }
+
 .hero-visual{
   display:flex;
   align-items:center;
@@ -254,6 +287,7 @@ header{
   min-height:350px;
   position:relative;
 }
+
 .logo-frame{
   width:min(330px,85%);
   aspect-ratio:1;
@@ -265,16 +299,19 @@ header{
   box-shadow:0 0 80px #42e8ff18;
   animation:float 5s ease-in-out infinite;
 }
+
 .logo-frame img{width:75%;height:75%;object-fit:contain}
 @keyframes float{50%{transform:translateY(-12px)}}
 
-/* SECTION HEADINGS */
+/* HEADINGS */
 .section-head{max-width:720px;margin-bottom:35px}
+
 .section-head h2{
   font-family:'Orbitron',sans-serif;
   font-size:clamp(27px,5vw,43px);
   line-height:1.2;
 }
+
 .section-head p{color:var(--muted);margin-top:12px}
 .center{text-align:center;margin-left:auto;margin-right:auto}
 
@@ -283,11 +320,13 @@ header{
 .three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .card{padding:25px;transition:.3s}
+
 .card:hover{
   transform:translateY(-5px);
   border-color:#42e8ff80;
   box-shadow:0 15px 40px #0005;
 }
+
 .card-icon{
   width:55px;height:55px;
   display:grid;place-items:center;
@@ -297,8 +336,10 @@ header{
   background:#102c46;
   font-size:24px;
 }
+
 .card h3{font-size:19px;margin:17px 0 8px}
 .card p{font-size:13px;color:var(--muted)}
+
 .tag{
   display:inline-flex;
   padding:5px 10px;
@@ -310,30 +351,6 @@ header{
   letter-spacing:1px;
 }
 
-/* PROGRAMME */
-.programme-box{
-  padding:35px;
-  background:
-    radial-gradient(circle at 90% 10%,#166b9b50,transparent 40%),
-    linear-gradient(120deg,#0d2440,#091525);
-}
-.programme-box h2{font-size:clamp(27px,4vw,40px)}
-.programme-box p{color:var(--muted);margin-top:12px}
-.benefit-list{
-  list-style:none;
-  display:grid;
-  gap:13px;
-  margin-top:20px;
-}
-.benefit-list li{
-  display:flex;
-  gap:12px;
-  align-items:flex-start;
-  color:#dce9f8;
-  font-size:14px;
-}
-.check{color:var(--green);font-weight:900}
-
 /* SUPPORT */
 .support-note{
   padding:25px;
@@ -341,7 +358,9 @@ header{
   border-radius:15px;
   background:#0a192b;
 }
+
 .support-note p{color:var(--muted);font-size:13px;margin-top:12px}
+
 .notice{
   margin-top:20px;
   padding:15px;
@@ -358,6 +377,7 @@ header{
   border-radius:14px;
   background:#0b192b;
 }
+
 .step-number{color:var(--cyan);font-size:28px;font-weight:900}
 .step h3{margin:8px 0}
 .step p{font-size:13px;color:var(--muted)}
@@ -372,9 +392,96 @@ header{
     radial-gradient(circle at 50% 0%,#166b9b45,transparent 60%),
     #091729;
 }
+
 .cta img{width:90px;height:90px;object-fit:contain;margin:0 auto 15px}
 .cta h2{font-family:'Orbitron',sans-serif;font-size:clamp(27px,5vw,42px)}
 .cta p{color:var(--muted);max-width:650px;margin:12px auto 0}
+
+/* FRIEND FORM */
+.friend-form-wrap{
+  margin-top:28px;
+  padding:30px;
+  background:linear-gradient(145deg,#0e2037,#091526);
+  border:1px solid #42e8ff55;
+  border-radius:18px;
+}
+
+.friend-form-wrap h3{
+  font-family:'Orbitron',sans-serif;
+  font-size:clamp(21px,3vw,29px);
+  margin-bottom:8px;
+}
+
+.friend-form-wrap>p{
+  color:var(--muted);
+  font-size:13px;
+  margin-bottom:22px;
+}
+
+.friend-form{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:17px;
+}
+
+.form-field{display:flex;flex-direction:column;gap:7px}
+.form-field.full{grid-column:1/-1}
+
+.form-field label{
+  font-size:12px;
+  font-weight:800;
+  color:#dce9f8;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea{
+  width:100%;
+  padding:13px 14px;
+  border:1px solid #294563;
+  border-radius:8px;
+  background:#071426;
+  color:#f3f8ff;
+  font:inherit;
+  font-size:13px;
+  outline:none;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus{
+  border-color:var(--cyan);
+  box-shadow:0 0 0 3px #00e5ff18;
+}
+
+.form-field textarea{min-height:115px;resize:vertical}
+.form-field option{background:#071426;color:#fff}
+
+.form-check{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+}
+
+.form-check input{
+  margin-top:4px;
+  accent-color:#00dff5;
+}
+
+.form-status{
+  grid-column:1/-1;
+  padding:12px;
+  border-radius:8px;
+  font-size:13px;
+  display:none;
+}
+
+.form-status.show{display:block}
+.form-status.success{background:#0b392f;color:#8ff5cb;border:1px solid #238d6d}
+.form-status.error{background:#3b1820;color:#ffc0c8;border:1px solid #a94455}
 
 /* FOOTER */
 footer{
@@ -382,16 +489,19 @@ footer{
   border-top:1px solid var(--line);
   background:#030811;
 }
+
 .footer-main{
   display:flex;
   justify-content:space-between;
   gap:20px;
   flex-wrap:wrap;
 }
+
 .footer-main p{font-size:12px;color:var(--muted)}
 .footer-links{display:flex;gap:17px;flex-wrap:wrap}
 .footer-links a{font-size:12px;color:var(--muted)}
 .footer-links a:hover{color:var(--cyan)}
+
 .reveal{opacity:0;transform:translateY(20px);transition:.7s}
 .reveal.visible{opacity:1;transform:translateY(0)}
 
@@ -415,14 +525,18 @@ footer{
   .hero{padding:65px 0}
   .hero-visual{min-height:270px}
 }
+
 @media(max-width:560px){
   section{padding:60px 0}
   .three,.two{grid-template-columns:1fr}
-  .programme-box{padding:23px}
   .hero h1{letter-spacing:-1px}
   .btn-row .btn{width:100%}
   .footer-main{flex-direction:column}
+  .friend-form{grid-template-columns:1fr}
+  .form-field.full{grid-column:auto}
+  .friend-form-wrap{padding:20px}
 }
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -431,7 +545,6 @@ footer{
 
 <body>
 
-<!-- LOADING SCREEN -->
 <div id="bcstLoader">
   <img src="assets/images/bcst-logo.png" class="loader-logo" alt="BCST Logo">
   <div class="loader-name">BCST</div>
@@ -469,11 +582,7 @@ footer{
 <section class="hero">
   <div class="container hero-inner">
     <div class="hero-copy reveal">
-      <div class="hero-label">
-        <span class="dot"></span>
-        FRIENDS OF BCST
-      </div>
-
+      <div class="hero-label"><span class="dot"></span> FRIENDS OF BCST</div>
       <div class="eyebrow">Connect • Support • Grow Together</div>
 
       <h1>Be a Friend.<br><span class="gradient">Support Innovation.</span></h1>
@@ -485,9 +594,7 @@ footer{
       </p>
 
       <div class="btn-row">
-        <a href="https://form.jotform.com/263403266363051"
-           target="_blank" rel="noopener noreferrer"
-           class="btn primary">Become a Friend ↗</a>
+        <a href="#friend-form" class="btn primary">Become a Friend ↓</a>
         <a href="#benefits" class="btn outline">Explore Benefits ↓</a>
       </div>
     </div>
@@ -630,6 +737,102 @@ footer{
         collect payments or display payment details.
       </div>
     </div>
+
+    <!-- CUSTOM FRIENDS FORM -->
+    <div class="friend-form-wrap reveal" id="friend-form">
+      <div class="eyebrow">Official Friends Enquiry</div>
+      <h3>Become a <span class="gradient">Friend of BCST</span></h3>
+      <p>Fill in this form to send your Friends Programme enquiry to Black Core Software Technologies.</p>
+
+      <form class="friend-form" id="bcstFriendForm"
+        action="https://formspree.io/f/xvkrdbvr"
+        method="POST">
+
+        <div class="form-field">
+          <label for="friendName">Full Name *</label>
+          <input id="friendName" name="Full Name" type="text" placeholder="Enter your full name" autocomplete="name" required maxlength="100">
+        </div>
+
+        <div class="form-field">
+          <label for="friendEmail">Email Address *</label>
+          <input id="friendEmail" name="Email" type="email" placeholder="you@example.com" autocomplete="email" required>
+        </div>
+
+        <div class="form-field">
+          <label for="friendPhone">Phone Number (Optional)</label>
+          <input id="friendPhone" name="Phone Number" type="tel" placeholder="Enter phone number" autocomplete="tel" maxlength="20">
+        </div>
+
+        <div class="form-field">
+          <label for="friendAge">Age Group *</label>
+          <select id="friendAge" name="Age Group" required>
+            <option value="">Select age group</option>
+            <option>Under 18</option>
+            <option>18–24</option>
+            <option>25–34</option>
+            <option>35–44</option>
+            <option>45+</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="friendCity">City *</label>
+          <input id="friendCity" name="City" type="text" placeholder="Your city" required maxlength="100">
+        </div>
+
+        <div class="form-field">
+          <label for="friendCountry">Country *</label>
+          <input id="friendCountry" name="Country" type="text" placeholder="Your country" required maxlength="100">
+        </div>
+
+        <div class="form-field">
+          <label for="friendInterest">Area of Interest *</label>
+          <select id="friendInterest" name="Area of Interest" required>
+            <option value="">Choose an option</option>
+            <option>BCST news and updates</option>
+            <option>Products and services</option>
+            <option>Technology and innovation</option>
+            <option>Community and collaboration</option>
+            <option>Voluntary support enquiry</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="friendUpdates">Receive BCST Updates? *</label>
+          <select id="friendUpdates" name="Receive Updates" required>
+            <option value="">Choose an option</option>
+            <option>Yes</option>
+            <option>No</option>
+          </select>
+        </div>
+
+        <div class="form-field full">
+          <label for="friendMessage">Why would you like to become a BCST Friend? *</label>
+          <textarea id="friendMessage" name="Message" placeholder="Tell us about your interest in BCST..." required maxlength="1500"></textarea>
+        </div>
+
+        <div class="form-field full">
+          <label class="form-check">
+            <input type="checkbox" name="Consent" value="I agree" required>
+            <span>
+              I confirm that the information provided is accurate and agree
+              that BCST may contact me about this enquiry. I understand that
+              Friends membership does not provide ownership, shares, profit
+              or guaranteed returns. *
+            </span>
+          </label>
+        </div>
+
+        <div class="form-field full">
+          <button class="btn primary" id="friendSubmit" type="submit">
+            Submit Friends Enquiry ↗
+          </button>
+        </div>
+
+        <div class="form-status" id="friendFormStatus" role="status" aria-live="polite"></div>
+      </form>
+    </div>
   </div>
 </section>
 
@@ -652,13 +855,13 @@ footer{
       <article class="step reveal">
         <div class="step-number">02</div>
         <h3>Submit Enquiry</h3>
-        <p>Open the official enquiry form and provide the requested information.</p>
+        <p>Complete the Friends enquiry form on this page and submit your details.</p>
       </article>
 
       <article class="step reveal">
         <div class="step-number">03</div>
         <h3>Stay Connected</h3>
-        <p>BCST can review your enquiry and share relevant programme information.</p>
+        <p>BCST can review your enquiry and contact you using the details you provide.</p>
       </article>
     </div>
   </div>
@@ -677,12 +880,8 @@ footer{
       </p>
 
       <div class="btn-row" style="justify-content:center">
-        <a href="https://form.jotform.com/263403266363051"
-           target="_blank" rel="noopener noreferrer"
-           class="btn primary">Become a BCST Friend ↗</a>
-
-        <a href="mailto:blackcoresoftwaretechnologies7@gmail.com"
-           class="btn outline">Contact BCST</a>
+        <a href="#friend-form" class="btn primary">Become a BCST Friend ↓</a>
+        <a href="mailto:blackcoresoftwaretechnologies7@gmail.com" class="btn outline">Contact BCST</a>
       </div>
     </div>
   </div>
@@ -725,7 +924,7 @@ footer{
 
 <script>
 /* LOADER */
-const bcstLoader=document.getElementById("bcstLoader");
+const bcstLoader = document.getElementById("bcstLoader");
 
 function hideLoader(){
   if(bcstLoader) bcstLoader.classList.add("hide");
@@ -735,26 +934,26 @@ window.addEventListener("load",hideLoader);
 setTimeout(hideLoader,3500);
 
 /* MOBILE MENU */
-const menuBtn=document.getElementById("menuBtn");
-const navLinks=document.getElementById("navLinks");
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
 
 menuBtn.addEventListener("click",()=>{
-  const isOpen=navLinks.classList.toggle("open");
-  menuBtn.textContent=isOpen?"×":"☰";
+  const isOpen = navLinks.classList.toggle("open");
+  menuBtn.textContent = isOpen ? "×" : "☰";
   menuBtn.setAttribute("aria-expanded",String(isOpen));
 });
 
 navLinks.querySelectorAll("a").forEach(link=>{
   link.addEventListener("click",()=>{
     navLinks.classList.remove("open");
-    menuBtn.textContent="☰";
+    menuBtn.textContent = "☰";
     menuBtn.setAttribute("aria-expanded","false");
   });
 });
 
 /* SCROLL REVEAL */
 if("IntersectionObserver" in window){
-  const observer=new IntersectionObserver(entries=>{
+  const observer = new IntersectionObserver(entries=>{
     entries.forEach(entry=>{
       if(entry.isIntersecting){
         entry.target.classList.add("visible");
@@ -772,8 +971,54 @@ if("IntersectionObserver" in window){
   });
 }
 
+/* FRIENDS FORM — FORMSPREE */
+const friendForm = document.getElementById("bcstFriendForm");
+const friendStatus = document.getElementById("friendFormStatus");
+const friendSubmit = document.getElementById("friendSubmit");
+
+if(friendForm){
+  friendForm.addEventListener("submit",async(event)=>{
+    event.preventDefault();
+
+    const endpoint = friendForm.getAttribute("action");
+
+    if(!endpoint || endpoint.includes("YOUR_FRIEND_FORMSPREE_ENDPOINT")){
+      friendStatus.textContent = "Please add your Friends Formspree endpoint before submitting.";
+      friendStatus.className = "form-status show error";
+      return;
+    }
+
+    friendSubmit.disabled = true;
+    friendSubmit.textContent = "Sending...";
+    friendStatus.className = "form-status";
+
+    try{
+      const response = await fetch(endpoint,{
+        method:"POST",
+        body:new FormData(friendForm),
+        headers:{"Accept":"application/json"}
+      });
+
+      if(response.ok){
+        friendStatus.textContent = "Thank you! Your Friends enquiry has been submitted successfully.";
+        friendStatus.className = "form-status show success";
+        friendForm.reset();
+      }else{
+        const result = await response.json().catch(()=>({}));
+        throw new Error(result.errors?.[0]?.message || "Your enquiry could not be sent. Please try again.");
+      }
+    }catch(error){
+      friendStatus.textContent = error.message || "Something went wrong. Please try again.";
+      friendStatus.className = "form-status show error";
+    }finally{
+      friendSubmit.disabled = false;
+      friendSubmit.textContent = "Submit Friends Enquiry ↗";
+    }
+  });
+}
+
 /* FOOTER YEAR */
-document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
 </body>
